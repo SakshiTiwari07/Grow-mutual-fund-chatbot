@@ -1,7 +1,9 @@
-# Upload only what the serverless API needs: main.py, src/, config/, data/index/, requirements.
-# (The Next.js UI is a separate Vercel project with Root Directory = frontend.)
+# Applies to BOTH Vercel projects (this repo-root file is honoured even when a project's
+# Root Directory is frontend/), so never ignore frontend/ here. The API function bundle
+# excludes frontend/** via vercel.json "excludeFiles".
 .venv/
-frontend/
+frontend/node_modules/
+frontend/.next/
 chroma_db/
 docs/
 document/
