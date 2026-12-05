@@ -274,10 +274,18 @@ class Settings:
             providers=providers,
         )
 
+        cors_origins_list = [str(item) for item in api_raw.get("cors_origins") or []]
+        extra_cors = os.getenv("CORS_ORIGINS", "").strip()
+        if extra_cors:
+            cors_origins_list.extend(part.strip() for part in extra_cors.split(",") if part.strip())
+        vercel_url = os.getenv("VERCEL_URL", "").strip().lstrip("https://").lstrip("http://")
+        if vercel_url:
+            cors_origins_list.append(f"https://{vercel_url}")
+
         api = APIConfig(
             host=str(api_raw["host"]),
             port=int(api_raw["port"]),
-            cors_origins=tuple(str(item) for item in api_raw.get("cors_origins") or []),
+            cors_origins=tuple(dict.fromkeys(cors_origins_list)),
             max_question_chars=int(api_raw["max_question_chars"]),
         )
         privacy = PrivacyConfig(

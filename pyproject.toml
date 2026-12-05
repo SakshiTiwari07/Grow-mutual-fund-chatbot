@@ -1,0 +1,9 @@
+[project]
+name = "grow-mutual-fund-chatbot"
+version = "1.0.0"
+description = "Axis MF Assistant — facts-only RAG chatbot API"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+
+[tool.vercel]
+entrypoint = "main:app"
