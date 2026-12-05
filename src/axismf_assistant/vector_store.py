@@ -8,13 +8,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
 
-import chromadb
+from typing import TYPE_CHECKING, Any
+
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from .config import Settings
 from .models import DocumentChunk, RetrievedChunk
 from .text_utils import normalize_text
+
+if TYPE_CHECKING:  # heavy deps: imported lazily so the serverless API never loads them
+    from sentence_transformers import SentenceTransformer
 
 
 def _utc_now() -> str:
@@ -75,12 +78,16 @@ class VectorStore:
     @property
     def model(self) -> SentenceTransformer:
         if self._model is None:
+            from sentence_transformers import SentenceTransformer
+
             self._model = SentenceTransformer(self.settings.embedding.model_name)
         return self._model
 
     @property
     def client(self):
         if self._client is None:
+            import chromadb
+
             self.persist_dir.mkdir(parents=True, exist_ok=True)
             self._client = chromadb.PersistentClient(path=str(self.persist_dir))
         return self._client
@@ -155,6 +162,8 @@ class VectorStore:
                 documents=[chunk.text for chunk in batch],
                 metadatas=[chunk.chroma_metadata() for chunk in batch],
             )
+        # Keep the serverless export in lockstep with the persistent collection.
+        export_collection(self.settings, store=self)
         return self.count()
 
     def query(
@@ -208,3 +217,111 @@ def remove_index(settings: Settings) -> None:
     path = settings.resolve(settings.paths.chroma_dir)
     if path.exists():
         shutil.rmtree(path)
+
+
+def export_collection(settings: Settings, store: VectorStore | None = None) -> dict[str, Any]:
+    """Export the persistent ChromaDB collection for the serverless API.
+
+    Writes ids, embeddings, documents and metadata exactly as stored in ChromaDB to
+    ``paths.vector_export_dir`` (vectors.npy, collection.json, manifest.json).
+    """
+    from .serverless_index import EXPORT_MANIFEST, EXPORT_RECORDS, EXPORT_VECTORS, vectors_sha256
+
+    store = store or VectorStore(settings)
+    count = store.count()
+    if count == 0:
+        raise RuntimeError("ChromaDB collection is empty; run ingestion before exporting")
+    data = store.collection.get(include=["embeddings", "documents", "metadatas"])
+    order = sorted(range(len(data["ids"])), key=lambda i: data["ids"][i])
+    ids = [str(data["ids"][i]) for i in order]
+    vectors = np.asarray([data["embeddings"][i] for i in order], dtype=np.float32)
+    documents = [data["documents"][i] for i in order]
+    metadatas = [data["metadatas"][i] for i in order]
+
+    out_dir = settings.resolve(settings.paths.vector_export_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    np.save(out_dir / EXPORT_VECTORS, vectors)
+    (out_dir / EXPORT_RECORDS).write_text(
+        json.dumps({"ids": ids, "documents": documents, "metadatas": metadatas}, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    manifest = {
+        "exported_at_utc": _utc_now(),
+        "source": "chromadb",
+        "chroma_dir": settings.paths.chroma_dir,
+        "collection_name": store.collection_name,
+        "count": len(ids),
+        "dimensions": int(vectors.shape[1]),
+        "distance": "cosine",
+        "embedding_model": settings.embedding.model_name,
+        "vectors_sha256": vectors_sha256(vectors),
+        "query_model": export_query_model(settings, store),
+    }
+    (out_dir / EXPORT_MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def export_query_model(settings: Settings, store: VectorStore | None = None) -> dict[str, Any]:
+    """Export the embedding model's weights/tokenizer for torch-free query embedding.
+
+    Weights are taken from the exact SentenceTransformer used for ingestion and stored
+    as float16 (computed in float32 at query time).
+    """
+    from .serverless_index import QUERY_MODEL_CONFIG, QUERY_MODEL_TOKENIZER, QUERY_MODEL_WEIGHTS
+
+    store = store or VectorStore(settings)
+    model = store.model
+    transformer = model[0]
+    bert = transformer.auto_model
+    if bert.config.model_type != "bert":
+        raise RuntimeError(f"Serverless embedder supports BERT models only, got {bert.config.model_type}")
+    pooling = model[1].get_config_dict() if hasattr(model[1], "get_config_dict") else {}
+    if pooling and not pooling.get("pooling_mode_mean_tokens", True):
+        raise RuntimeError("Serverless embedder supports mean pooling only")
+
+    out_dir = settings.resolve(settings.paths.query_model_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    weights = {
+        name: tensor.detach().cpu().numpy().astype(np.float16)
+        for name, tensor in bert.state_dict().items()
+        if not name.startswith("pooler.") and not name.endswith("position_ids")
+    }
+    np.savez_compressed(out_dir / QUERY_MODEL_WEIGHTS, **weights)
+
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(settings.embedding.model_name, use_fast=True)
+    tokenizer.backend_tokenizer.save(str(out_dir / QUERY_MODEL_TOKENIZER))
+    cfg = bert.config
+    info = {
+        "embedding_model": settings.embedding.model_name,
+        "revision": getattr(cfg, "_commit_hash", None) or _hf_snapshot_revision(settings.embedding.model_name),
+        "model_type": cfg.model_type,
+        "hidden_size": cfg.hidden_size,
+        "num_hidden_layers": cfg.num_hidden_layers,
+        "num_attention_heads": cfg.num_attention_heads,
+        "intermediate_size": cfg.intermediate_size,
+        "hidden_act": cfg.hidden_act,
+        "layer_norm_eps": cfg.layer_norm_eps,
+        "max_seq_length": settings.embedding.max_seq_length,
+        "pooling": "mean",
+        "normalize": settings.embedding.normalize,
+        "weights_dtype": "float16",
+    }
+    if info["hidden_act"] != "gelu":
+        raise RuntimeError(f"Serverless embedder implements exact GELU only, got {info['hidden_act']}")
+    (out_dir / QUERY_MODEL_CONFIG).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+    return {k: info[k] for k in ("revision", "weights_dtype", "max_seq_length")}
+
+
+def _hf_snapshot_revision(repo_id: str) -> str | None:
+    """Revision (commit hash) of the locally cached Hugging Face snapshot, if known."""
+    try:
+        from huggingface_hub import try_to_load_from_cache
+
+        path = try_to_load_from_cache(repo_id, "config.json")
+        if isinstance(path, str) and "/snapshots/" in path:
+            return path.split("/snapshots/")[1].split("/")[0]
+    except Exception:
+        pass
+    return None

@@ -8,6 +8,7 @@ Privacy posture:
 
 from __future__ import annotations
 
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
@@ -26,11 +27,27 @@ SAMPLE_QUESTIONS = [
 ]
 
 
+_init_lock = threading.Lock()
+
+
+def _ensure_assistant(app: FastAPI) -> Assistant:
+    """Create the assistant once. Lifespan does this on servers; serverless runtimes
+    that skip lifespan events get it lazily on the first request."""
+    assistant = getattr(app.state, "assistant", None)
+    if assistant is None:
+        with _init_lock:
+            assistant = getattr(app.state, "assistant", None)
+            if assistant is None:
+                settings = Settings.load()
+                app.state.settings = settings
+                assistant = Assistant(settings)
+                app.state.assistant = assistant
+    return assistant
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings = Settings.load()
-    app.state.settings = settings
-    app.state.assistant = Assistant(settings)
+    _ensure_assistant(app)
     yield
 
 
@@ -55,7 +72,7 @@ app.add_middleware(
 
 
 def get_assistant(request: Request) -> Assistant:
-    return request.app.state.assistant
+    return _ensure_assistant(request.app)
 
 
 @app.middleware("http")
@@ -82,7 +99,7 @@ def root() -> dict:
 @app.get("/health")
 @app.get("/api/health")
 def health(request: Request) -> dict:
-    assistant: Assistant = request.app.state.assistant
+    assistant: Assistant = _ensure_assistant(request.app)
     count = assistant.retriever.store.count()
     return {
         "status": "ok" if count > 0 else "index_missing",
@@ -98,7 +115,7 @@ def health(request: Request) -> dict:
 @app.get("/sources")
 @app.get("/api/sources")
 def sources(request: Request) -> dict:
-    assistant: Assistant = request.app.state.assistant
+    assistant: Assistant = _ensure_assistant(request.app)
     registry = assistant.retriever.sources
     return {
         "reviewed_on": registry.reviewed_on,
@@ -128,7 +145,7 @@ def sample_questions() -> dict:
 @app.get("/meta")
 @app.get("/api/meta")
 def meta(request: Request) -> dict:
-    assistant: Assistant = request.app.state.assistant
+    assistant: Assistant = _ensure_assistant(request.app)
     return {
         "project": assistant.settings.project.name,
         "version": assistant.settings.project.version,

@@ -51,6 +51,19 @@ def _date_string(value: Any, context: str) -> str:
         raise ConfigurationError(f"Invalid ISO date for {context}: {value!r}") from exc
 
 
+def _resolve_vector_backend(value: str) -> str:
+    backend = (value or "auto").strip().lower()
+    if backend not in {"auto", "chroma", "export"}:
+        raise ConfigurationError(f"Unknown vector backend '{backend}' (use auto, chroma or export)")
+    if backend == "auto":
+        if os.getenv("VERCEL"):
+            return "export"
+        import importlib.util
+
+        return "chroma" if importlib.util.find_spec("chromadb") else "export"
+    return backend
+
+
 @dataclass(frozen=True)
 class ProjectConfig:
     name: str
@@ -77,6 +90,8 @@ class PathsConfig:
     source_csv: str
     ingestion_report: str
     chroma_dir: str
+    vector_export_dir: str
+    query_model_dir: str
     retrieval_logs_dir: str
     answer_logs_dir: str
     manifest: str
@@ -113,6 +128,7 @@ class EmbeddingConfig:
     batch_size: int
     normalize: bool
     collection_name: str
+    max_seq_length: int
 
 
 @dataclass(frozen=True)
@@ -120,6 +136,7 @@ class RetrievalConfig:
     top_k: int
     candidate_k: int
     min_score: float
+    backend: str
 
 
 @dataclass(frozen=True)
@@ -218,6 +235,14 @@ class Settings:
         if unknown_schemes:
             raise ConfigurationError(f"Unknown scheme keys: {unknown_schemes}")
 
+        paths_raw = dict(paths_raw)
+        paths_raw.setdefault("vector_export_dir", "data/index")
+        paths_raw.setdefault("query_model_dir", "data/index/query_model")
+        # Serverless filesystems are read-only except /tmp: send logs there on Vercel.
+        log_root = os.getenv("AXISMF_LOG_DIR", "").strip() or ("/tmp/axismf-logs" if os.getenv("VERCEL") else "")
+        if log_root:
+            paths_raw["retrieval_logs_dir"] = f"{log_root}/retrieval_logs"
+            paths_raw["answer_logs_dir"] = f"{log_root}/answer_logs"
         paths = PathsConfig(**{key: str(value) for key, value in paths_raw.items()})
 
         allowed_domains = tuple(str(item).lower() for item in policy_raw["allowed_domains"])
@@ -253,11 +278,15 @@ class Settings:
             batch_size=int(embedding_raw["batch_size"]),
             normalize=bool(embedding_raw["normalize"]),
             collection_name=str(embedding_raw["collection_name"]),
+            max_seq_length=int(embedding_raw.get("max_seq_length", 256)),
         )
         retrieval = RetrievalConfig(
             top_k=int(retrieval_raw["top_k"]),
             candidate_k=int(retrieval_raw["candidate_k"]),
             min_score=float(retrieval_raw["min_score"]),
+            backend=_resolve_vector_backend(
+                os.getenv("VECTOR_BACKEND", str(retrieval_raw.get("backend", "auto")))
+            ),
         )
 
         provider_name = os.getenv("LLM_PROVIDER", str(llm_raw["provider"])).strip().lower()

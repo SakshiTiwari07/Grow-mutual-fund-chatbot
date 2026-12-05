@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T19:04:28.501920+00:00",
+  "query_hash": "abebba2d77c3eb4b93f11c6031d1ce85a72bafe6c5ae6fcded8d0373f93fb59a",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-elss-lock-in",
+      "score": 0.873981,
+      "source_id": "axis-elss-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+      "scheme_key": "elss",
+      "section_heading": "Verified fact: lock_in",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-large-cap-lock-in",
+      "score": 0.789792,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Verified fact: lock_in",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "fact-midcap-lock-in",
+      "score": 0.785499,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Verified fact: lock_in",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-elss-page-p000-s022-c004",
+      "score": 0.783856,
+      "source_id": "axis-elss-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+      "scheme_key": "elss",
+      "section_heading": "Frequently asked questions",
+      "page_number": -1
+    },
+    {
+      "rank": 5,
+      "chunk_id": "fact-flexi-cap-lock-in",
+      "score": 0.777056,
+      "source_id": "axis-flexi-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "scheme_key": "flexi_cap",
+      "section_heading": "Verified fact: lock_in",
+      "page_number": -1
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-elss-page-p000-s000-c000",
+      "score": 0.726737,
+      "source_id": "axis-elss-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+      "scheme_key": "elss",
+      "section_heading": "Axis ELSS- Tax Saver Fund",
+      "page_number": -1
+    }
+  ]
+}

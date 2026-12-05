@@ -1,108 +1,85 @@
-# Deploy `growwchatbot` on Vercel (+ API on Render)
+# Deploy Axis MF Assistant on Vercel (free Hobby plan)
 
-**Production UI:** Vercel project [**frontend**](https://vercel.com/sakshi-55d2/frontend) → [Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains). Copy the **Production** URL (commonly `https://frontend-sakshi-55d2.vercel.app`).
+Everything runs on Vercel as **two projects from the same GitHub repo**:
 
-The older **growwchatbot** project may still show an unrelated HDFC app; use **frontend** for Axis MF Assistant.
+| Vercel project | Root Directory | What it serves |
+|---|---|---|
+| **API** (e.g. `axis-mf-api`) | `./` (repo root) | FastAPI from `main.py` (Python serverless function) |
+| **UI** (existing `frontend`) | `frontend` | Next.js chat UI; proxies `/api-backend/*` to the API |
 
-## Build log shows commit `7bb4141`?
+After setup, **every push to `main` redeploys both automatically.**
 
-That is an **old** commit (before `main.py` / Vercel config). GitHub `main` should be **`63236b3` or newer**.
+## Why the API fits on Vercel
 
-1. Vercel → **Deployments** → do **not** “Redeploy” an old failed deployment.
-2. Open **Settings → Git** → confirm repo `Grow-mutual-fund-chatbot` and branch **`main`**.
-3. Push any new commit to `main`, or use **Deployments → Create Deployment** → branch **`main`** → latest commit.
-4. In the new build log, confirm: `Commit: 63236b3` (or later).
+PyTorch + ChromaDB (~1.6 GB) exceed Vercel's function size limit, so the hosted API
+uses a slim runtime (`requirements.txt`: FastAPI, numpy, tokenizers, …):
 
-Also set **Settings → General → Framework Preset** to **Next.js** (not FastAPI), and **Root Directory** to **`frontend`**.
+- **Query embedding:** the same `all-MiniLM-L6-v2` weights, exported to
+  `data/index/query_model/` and run in numpy (cosine ≥ 0.99999 vs sentence-transformers).
+- **Search:** exact cosine search over `data/index/` — an export of the ChromaDB
+  collection, rewritten by every ingestion run (`scripts/export_index.py`).
+- **Logs:** written to `/tmp` (Vercel's only writable path), hashed queries only.
 
----
-
-## Why the build fails on Vercel (repo root)
-
-This repository’s **API is not a good fit for Vercel serverless**:
-
-- `sentence-transformers`, **PyTorch**, and **ChromaDB** make a **very large** install (often **>500MB**).
-- Builds time out or fail after `pip install -r requirements.txt`.
-- The earlier `FASTAPI_ENTRYPOINT_NOT_FOUND` error is fixed by `main.py`, but the **next** failure is usually dependency size.
-
-**Use Vercel for the Next.js UI only.** Host the FastAPI backend on **Render** (or Railway).
+ChromaDB stays the source of truth locally; `scripts/verify_project.py` fails if the export is stale.
 
 ---
 
-## Step 1 — Fix Vercel project `growwchatbot` (UI)
+## Step 1 — Create the API project
 
-1. Open [Vercel → growwchatbot](https://vercel.com/sakshi-55d2/growwchatbot) → **Settings** → **Git**.
-2. **Connected Git Repository** must be:
-   - `SakshiTiwari07/Grow-mutual-fund-chatbot`
-   - Branch: **`main`**
-3. **Settings** → **General** → **Root Directory**:
-   - Click **Edit** → set to **`frontend`** → Save  
-   - *(If you prefer repo root, leave Root Directory empty and use the root `vercel.json`, which runs `cd frontend && npm run build`.)*
-4. **Settings** → **Environment Variables** (Production + Preview):
-   - `NEXT_PUBLIC_API_BASE_URL` = `https://grow-axis-mf-api.onrender.com`  
-     *(Use your real Render URL after Step 2; no trailing slash.)*
-5. **Deployments** → open the latest deployment → **Redeploy** → check **Clear build cache**.
+1. <https://vercel.com/new> → **Import** `SakshiTiwari07/Grow-mutual-fund-chatbot`.
+2. **Project Name:** `axis-mf-api` (any name; it becomes `https://axis-mf-api.vercel.app` or similar).
+3. **Framework Preset:** **FastAPI** (if not listed, choose **Other**).
+4. **Root Directory:** leave as `./`.
+5. **Environment Variables:**
 
-After a successful deploy, the site title should be **Axis MF Assistant** (not “HDFC scheme facts”).
+   | Name | Value |
+   |---|---|
+   | `GROQ_API_KEY` | your Groq key (from `.env`) |
+   | `LLM_PROVIDER` | `groq` |
+   | `GROQ_MODEL` | `qwen/qwen3.8-27b` |
 
----
+6. **Deploy.** When it finishes, open `https://<api-domain>/health` — expect
+   `"status":"ok"`, `"vectors":678`, `"llm_configured":true`.
+7. **Settings → Deployment Protection → Vercel Authentication → Disabled** (Save).
+   The UI calls the API from Vercel's servers; with protection on, those calls get a login page.
 
-## Step 2 — Deploy API on Render
+## Step 2 — Point the UI project at the API
 
-1. [render.com](https://render.com) → **New** → **Blueprint** → connect the same GitHub repo.
-2. Render reads [`render.yaml`](../render.yaml) at the repo root.
-3. In the Render dashboard, set **`GROQ_API_KEY`** on the web service.
-4. Update **`CORS_ORIGINS`** on Render to your frontend production domain from [Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains).
-5. Wait until **https://&lt;your-service&gt;.onrender.com/health** returns JSON with `"status":"ok"`.
-
-Copy that base URL into Vercel as `NEXT_PUBLIC_API_BASE_URL`, then **redeploy** the frontend.
-
----
-
-## “Failed to fetch” / `http://127.0.0.1:8000`
-
-The live UI **cannot** call your laptop. That message means **`NEXT_PUBLIC_API_BASE_URL` was missing when Vercel built the site**, so the app fell back to localhost.
-
-**Fix:**
-
-1. Deploy the API on **Render** (Blueprint + `render.yaml`). Copy the service URL, e.g. `https://grow-axis-mf-api.onrender.com`.
-2. Vercel → **frontend** → **Settings → Environment Variables**  
-   - Name: `NEXT_PUBLIC_API_BASE_URL`  
-   - Value: `https://grow-axis-mf-api.onrender.com` (your real URL, **no** trailing slash)  
-   - Enable for **Production** and **Preview**.
-3. **Deployments** → **Redeploy** (required — Next.js bakes this in at build time).
-4. Test: `https://<render-url>/health` in the browser, then ask a question on the Vercel site.
-
-The frontend proxies API calls through `/api-backend` on the same domain when this variable is set, so CORS is simpler.
-
----
+1. Open the **frontend** project → **Settings → General**:
+   **Root Directory = `frontend`**, **Framework Preset = Next.js**.
+   (Required: the repo-root `vercel.json` now configures the API, not the UI.)
+2. **Settings → Environment Variables:** `NEXT_PUBLIC_API_BASE_URL` = `https://<api-domain>`
+   (no trailing `/`), for **Production** and **Preview**.
+3. **Deployments → ⋯ → Redeploy** on the latest deployment (the URL is baked in at build time).
+4. **Settings → Deployment Protection → Vercel Authentication → Disabled** (Save).
 
 ## Step 3 — Verify
 
-| Check | URL |
-|--------|-----|
-| API health | `https://<render-host>/health` |
-| UI | Production URL from [frontend → Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains) |
-| Chat works | Ask a suggested Axis question in the UI |
+1. Private/incognito window → `https://frontend-sakshi-55d2.vercel.app` (or your domain under **Domains**).
+2. Ask: *What is the lock-in period for Axis ELSS Tax Saver Fund?* → answer, one source link, last-updated date, disclaimer.
+3. Ask: *Should I buy Axis Large Cap Fund?* → polite refusal.
+
+The first question after a quiet period takes ~2–5 s (cold start: loading the model weights); later ones ~0.3–1 s.
 
 ---
 
-## Optional: FastAPI on Vercel (not recommended)
+## Troubleshooting
 
-Only if you insist on Vercel for Python:
+| Symptom | Fix |
+|---|---|
+| UI says "Failed to fetch" / calls `127.0.0.1:8000` | `NEXT_PUBLIC_API_BASE_URL` missing at build → set it, then **Redeploy** the UI |
+| UI gets 401 / HTML login page from API | Disable **Deployment Protection** on the **API** project |
+| `/health` shows `"llm_configured": false` | Add `GROQ_API_KEY` to the API project, then Redeploy |
+| API build: "function size exceeds limit" | Ensure `.vercelignore` and the slim `requirements.txt` are on `main`; don't add torch/chromadb to `requirements.txt` |
+| UI project builds the API / Python errors | UI project **Root Directory** must be `frontend` |
+| Answers outdated after re-ingestion | Run `scripts/ingest.py` (rewrites `data/index/`), commit `data/index/` and push |
 
-- Root Directory: **`.`** (repo root)
-- Keep `main.py` + `pyproject.toml` (`entrypoint = "main:app"`)
-- Expect build/size limits; **Starter/Pro** may still fail on PyTorch
+## Local development (unchanged)
 
-For coursework/demo, **Render + Vercel** is the reliable split.
+```bash
+.venv/bin/pip install -r requirements-full.txt
+.venv/bin/uvicorn axismf_assistant.api:app --app-dir src --port 8000   # uses ChromaDB
+cd frontend && npm run dev
+```
 
----
-
-## Environment variables cheat sheet
-
-| Where | Variable | Example |
-|--------|-----------|---------|
-| Render | `GROQ_API_KEY` | from Groq dashboard |
-| Render | `CORS_ORIGINS` | Your frontend production URL (Domains tab) |
-| Vercel | `NEXT_PUBLIC_API_BASE_URL` | `https://grow-axis-mf-api.onrender.com` |
+Rehearse the serverless path locally: `VECTOR_BACKEND=export .venv/bin/python scripts/evaluate.py`.

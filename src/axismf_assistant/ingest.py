@@ -256,11 +256,13 @@ def ingest(settings: Settings, *, refresh: bool = True, rebuild: bool = True) ->
     if rebuild:
         count = store.rebuild(chunks)
     else:
-        collection = store.collection()
-        if collection.count() == 0:
+        if store.count() == 0:
             count = store.rebuild(chunks)
         else:
-            count = collection.count()
+            count = store.count()
+            from .vector_store import export_collection
+
+            export_collection(settings, store=store)
     print(f"      Chroma collection '{store.collection_name}' now has {count} vectors")
 
     duration = (datetime.now(timezone.utc) - started).total_seconds()

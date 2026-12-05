@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T19:04:27.831446+00:00",
+  "query_hash": "6d677c99b632bb7abc48af8116d4d34c146666bb73402f104f4b7d35e3a79681",
+  "response_type": "factual",
+  "answer": "The base expense ratio for Axis Large Cap Fund – Direct Plan is 0.62%. This figure is valid as on 3 December 2026.",
+  "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+  "source_title": "Axis Large Cap Fund – NAV, Returns & Holdings",
+  "supporting_chunk_ids": [
+    "fact-large-cap-expense-ratio",
+    "axis-large-cap-page-p000-s022-c037",
+    "axis-large-cap-page-p000-s022-c038"
+  ],
+  "generation_mode": "llm",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

@@ -10,7 +10,6 @@ from typing import Any
 from .text_utils import query_hash
 from .config import Settings, load_source_registry
 from .models import RetrievedChunk
-from .vector_store import VectorStore
 
 
 class IndexNotReadyError(RuntimeError):
@@ -20,7 +19,14 @@ class IndexNotReadyError(RuntimeError):
 class Retriever:
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.store = VectorStore(settings)
+        if settings.retrieval.backend == "export":
+            from .serverless_index import ExportedVectorStore
+
+            self.store = ExportedVectorStore(settings)
+        else:
+            from .vector_store import VectorStore
+
+            self.store = VectorStore(settings)
         self.sources = load_source_registry(settings)
 
     def _embed_query(self, query: str) -> list[float]:
@@ -73,7 +79,6 @@ class Retriever:
 
     def log_retrieval(self, query: str, query_type: str, chunks: list[RetrievedChunk], decision: str) -> Path:
         log_dir = self.settings.resolve(self.settings.paths.retrieval_logs_dir)
-        log_dir.mkdir(parents=True, exist_ok=True)
         ts = datetime.now(timezone.utc)
         payload = {
             "timestamp_utc": ts.isoformat(),
@@ -100,5 +105,9 @@ class Retriever:
             payload["query"] = query
         name = f"retrieval_{ts.strftime('%Y%m%dT%H%M%S%fZ')}.json"
         path = log_dir / name
-        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        try:  # logging must never break an answer (e.g. read-only serverless filesystem)
+            log_dir.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except OSError:
+            pass
         return path

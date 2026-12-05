@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T19:01:52.975975+00:00",
+  "query_hash": "43cc504dbbdd36db29b74c09ed6d2999c8939a0365a460656ebd547d6d5648bb",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-general-account-statement",
+      "score": 0.855862,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "Verified fact: account_statement",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-general-capital-gains",
+      "score": 0.778743,
+      "source_id": "axis-digital-guide",
+      "source_url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",
+      "scheme_key": "general",
+      "section_heading": "Verified fact: capital_gains",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "axis-account-statement-p000-s001-c000",
+      "score": 0.771972,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "5 Ways to Get Your Mutual Fund Account Statement Instantly",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-account-statement-p000-s000-c000",
+      "score": 0.760305,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "5 Ways to Get Axis Mutual Fund Account Statement/Login Instantly | Axis MF",
+      "page_number": -1
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-digital-guide-p004-s003-c000",
+      "score": 0.742694,
+      "source_id": "axis-digital-guide",
+      "source_url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",
+      "scheme_key": "general",
+      "section_heading": "Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+      "page_number": 4
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-account-statement-p000-s001-c001",
+      "score": 0.730698,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "5 Ways to Get Your Mutual Fund Account Statement Instantly",
+      "page_number": -1
+    }
+  ]
+}

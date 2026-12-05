@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T19:01:19.262092+00:00",
+  "query_hash": "6d677c99b632bb7abc48af8116d4d34c146666bb73402f104f4b7d35e3a79681",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-large-cap-expense-ratio",
+      "score": 0.814104,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Verified fact: expense_ratio",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-midcap-expense-ratio",
+      "score": 0.781492,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Verified fact: expense_ratio",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "fact-flexi-cap-expense-ratio",
+      "score": 0.771193,
+      "source_id": "axis-flexi-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "scheme_key": "flexi_cap",
+      "section_heading": "Verified fact: expense_ratio",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-large-cap-page-p000-s022-c037",
+      "score": 0.715634,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Frequently asked questions",
+      "page_number": -1
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-large-cap-page-p000-s022-c038",
+      "score": 0.707986,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Frequently asked questions",
+      "page_number": -1
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-ter-information-p000-s000-c000",
+      "score": 0.704849,
+      "source_id": "axis-ter-information",
+      "source_url": "https://www.axismf.com/servicecenter/statementsandtaxandschemeinformation/terinformation",
+      "scheme_key": "general",
+      "section_heading": "Check out the total expense ratio of mutual fund schemes at Axis MF.",
+      "page_number": -1
+    }
+  ]
+}

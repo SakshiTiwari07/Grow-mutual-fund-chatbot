@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-05T19:04:29.512665+00:00",
+  "query_hash": "276774856584651eb78000bdf9f0028a1d260bbb1ffa3d2681e4bb76f2a53762",
+  "query_type": "pii",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "refused_pii",
+  "results": []
+}

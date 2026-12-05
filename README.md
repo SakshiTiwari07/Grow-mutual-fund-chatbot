@@ -114,7 +114,9 @@ FastAPI POST /chat ◄────► Next.js + Tailwind chat UI
 .
 ├── README.md                     # this file
 ├── sources.csv                   # 21 approved sources actually used
-├── requirements.txt
+├── requirements.txt              # slim runtime deps (what Vercel installs)
+├── requirements-full.txt         # full local install: ingestion + ChromaDB + evaluation
+├── main.py / vercel.json         # Vercel serverless API entrypoint + config
 ├── .env.example                  # provider keys (copy to .env)
 ├── config/
 │   ├── config.yaml               # runtime, retrieval, provider and privacy settings
@@ -128,7 +130,8 @@ FastAPI POST /chat ◄────► Next.js + Tailwind chat UI
 │   ├── llm.py                    # modular provider adapters
 │   ├── ingest.py                 # end-to-end pipeline
 │   ├── fetcher.py / loader.py / chunker.py
-│   ├── vector_store.py           # embeddings + persistent Chroma
+│   ├── vector_store.py           # embeddings + persistent Chroma (+ export for serverless)
+│   ├── serverless_index.py       # torch-free query embedding + search over the Chroma export
 │   └── models.py / config.py / text_utils.py
 ├── scripts/
 │   ├── validate_sources.py       # phase 0
@@ -136,9 +139,11 @@ FastAPI POST /chat ◄────► Next.js + Tailwind chat UI
 │   ├── chunk_sources.py          # phase 2
 │   ├── embed_index.py            # phases 3–4
 │   ├── ingest.py                 # full pipeline
+│   ├── export_index.py           # export ChromaDB + query model to data/index/ (runs on ingest)
 │   └── evaluate.py               # phase 7 evaluation
 ├── data/                         # generated pipeline artifacts
-├── chroma_db/                    # persistent vector store
+├── chroma_db/                    # persistent vector store (source of truth)
+├── data/index/                   # export of chroma_db + query model, served by the Vercel API
 ├── evaluation/                   # test set, results, report, sample Q&A
 ├── docs/                         # evidence, disclaimer, demo script
 └── frontend/                     # Next.js + Tailwind chat UI
@@ -158,7 +163,7 @@ FastAPI POST /chat ◄────► Next.js + Tailwind chat UI
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-full.txt   # full stack (ingestion, ChromaDB, evaluation)
 cp .env.example .env        # optional: add an LLM API key
 ```
 
@@ -348,8 +353,8 @@ Data freshness in this build:
 ## 9. Privacy and logging
 
 - No chat history, session, IP address or account data is persisted.
-- Production questions and answers are **not** written to logs.
-- Retrieval traces store only a **hashed query**, chunk IDs, scores and source IDs.
+- Raw questions are **not** written to logs: answer and retrieval logs store only a SHA-256 **query hash**, plus response type, answer, source and chunk IDs (`privacy.log_raw_questions: false`).
+- On Vercel, logs go to the function's temporary `/tmp` storage and are discarded with the instance.
 - The answer path is stateless.
 - The API sends `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 - Inputs over 500 characters are rejected with a request to avoid personal data.
@@ -365,8 +370,9 @@ See [`docs/disclaimer_snippet.txt`](docs/disclaimer_snippet.txt) for the exact d
 3. **Facts are point-in-time.** Expense ratios, NAV and AUM change. Every answer shows a source date; re-run ingestion to refresh. Scheme pages are preferred over KIMs for current expense ratios, while KIMs remain statutory evidence in the corpus.
 4. **Scope is intentionally narrow.** Only four Axis schemes, Direct Plan – Growth. Regular plans, other AMCs and other schemes are refused or abstained.
 5. **Source structure can change.** Axis/SEBI/AMFI pages and PDFs may be redesigned or blocked. Raw snapshots and `loading_report.json` make failures visible; re-run ingestion to refresh.
-6. **No hosting included.** Run locally with the commands above. A short demo script is provided in `docs/demo_script.md`.
-7. **ChromaDB is a local artifact.** It can be regenerated from `chunks.json` at any time via `scripts/embed_index.py` or the full ingestion command.
+6. **Hosting is Vercel-only (free Hobby plan).** See [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md). Two projects: the API (repo root) and the UI (`frontend/`).
+7. **The hosted API searches an export of ChromaDB, not ChromaDB itself.** PyTorch and ChromaDB exceed Vercel's function size limit, so the API embeds queries with the same MiniLM weights in numpy (float16 weights; cosine ≥ 0.99999 vs sentence-transformers) and runs exact cosine search over `data/index/` — an export of the ChromaDB collection rewritten on every ingestion. `scripts/verify_project.py` fails if the export is stale or the embeddings diverge. Locally the API still queries ChromaDB (`retrieval.backend: auto`).
+8. **ChromaDB is a local artifact.** It can be regenerated from `chunks.json` at any time via `scripts/embed_index.py` or the full ingestion command.
 
 ---
 

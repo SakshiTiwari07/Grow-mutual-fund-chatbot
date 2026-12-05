@@ -1,0 +1,22 @@
+# Upload only what the serverless API needs: main.py, src/, config/, data/index/, requirements.
+# (The Next.js UI is a separate Vercel project with Root Directory = frontend.)
+.venv/
+frontend/
+chroma_db/
+docs/
+document/
+evaluation/
+scripts/
+data/raw/
+data/processed/
+data/chunks/
+data/embeddings/
+data/answer_logs/
+data/retrieval_logs/
+data/*.json
+data/*.txt
+sources.csv
+render.yaml
+**/__pycache__/
+.env
+.env.*

@@ -22,6 +22,10 @@ paths:
   source_csv: "sources.csv"
   ingestion_report: "data/ingestion_report.json"
   chroma_dir: "chroma_db"
+  # Read-only export of the ChromaDB collection, used by the serverless (Vercel) API.
+  vector_export_dir: "data/index"
+  # Same embedding model's weights + tokenizer, exported for torch-free query embedding.
+  query_model_dir: "data/index/query_model"
   retrieval_logs_dir: "data/retrieval_logs"
   answer_logs_dir: "data/answer_logs"
   manifest: "data/manifest.json"
@@ -56,11 +60,16 @@ embedding:
   batch_size: 32
   normalize: true
   collection_name: "axis_mf_faq"
+  # sentence-transformers max_seq_length for this model (also used by the serverless query embedder)
+  max_seq_length: 256
 
 retrieval:
   top_k: 6
   candidate_k: 24
   min_score: 0.24
+  # chroma: query ChromaDB (local, full install). export: query the exported collection
+  # (serverless, no torch/chromadb). auto: export on Vercel or when chromadb is not installed.
+  backend: "auto"
 
 llm:
   provider: "groq"

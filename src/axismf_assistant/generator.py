@@ -68,8 +68,12 @@ def _post_with_retry(url: str, *, timeout: int, retries: int = 3, **kwargs: Any)
 
 
 def _safe_json_log(path: Path, payload: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Logging must never break an answer (e.g. read-only serverless filesystem).
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    except OSError as exc:
+        logger.warning("Could not write answer log (%s)", type(exc).__name__)
 
 
 class LLMClient:
