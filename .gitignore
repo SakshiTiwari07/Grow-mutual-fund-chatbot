@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Project runtime artifacts
+# chroma_db/ is a required deliverable and is intentionally not ignored.
+# Regenerate it with: .venv/bin/python scripts/ingest.py --offline
+
+# Logs
+*.log
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+dist/
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/

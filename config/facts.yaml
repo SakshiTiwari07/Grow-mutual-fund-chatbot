@@ -1,0 +1,1008 @@
+version: 1
+reviewed_on: '2026-12-05'
+facts:
+- id: large-cap-category
+  scheme: large_cap
+  topic: category
+  answer: Axis Large Cap Fund is an open-ended equity scheme that predominantly invests in large-cap stocks, and this assistant
+    covers its Direct Plan – Growth option.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - kind of fund
+  - type of fund
+  - category
+  question_patterns:
+  - What kind of fund is Axis Large Cap Fund?
+  - What kind of fund is Axis Large Cap Fund?
+- id: large-cap-objective
+  scheme: large_cap
+  topic: objective
+  answer: Its investment objective is long-term capital appreciation by investing in a diversified portfolio predominantly
+    of large-cap equity and equity-related securities, including derivatives.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - objective
+  - aim
+  question_patterns:
+  - What is the investment objective of Axis Large Cap Fund?
+  - Tell me the investment objective of Axis Large Cap Fund?
+- id: large-cap-expense-ratio
+  scheme: large_cap
+  topic: expense_ratio
+  answer: The base expense ratio for Axis Large Cap Fund – Direct Plan is 0.62%, as on 3 December 2026.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - expense ratio
+  - TER
+  - fees
+  - charges
+  question_patterns:
+  - What is the expense ratio of Axis Large Cap Fund Direct Plan?
+  - Tell me the expense ratio of Axis Large Cap Fund Direct Plan?
+- id: large-cap-exit-load
+  scheme: large_cap
+  topic: exit_load
+  answer: Axis Large Cap Fund – Direct Plan has an exit load of NIL.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - exit load
+  - redemption fee
+  question_patterns:
+  - What is the exit load for Axis Large Cap Fund Direct Plan?
+  - Tell me the exit load for Axis Large Cap Fund Direct Plan?
+- id: large-cap-minimum-investment
+  scheme: large_cap
+  topic: minimum_investment
+  answer: The minimum lump-sum and additional investment in Axis Large Cap Fund – Direct Plan is ₹100, while the minimum monthly
+    SIP is ₹100 and the minimum daily SIP is ₹10.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - minimum SIP
+  - minimum investment
+  - lumpsum
+  question_patterns:
+  - What is the minimum SIP for Axis Large Cap Fund?
+  - Tell me the minimum SIP for Axis Large Cap Fund?
+- id: large-cap-lock-in
+  scheme: large_cap
+  topic: lock_in
+  answer: Axis Large Cap Fund is an open-ended scheme, and its official scheme page does not state any lock-in period.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - lock-in
+  - locked
+  - when can I redeem
+  question_patterns:
+  - What is the lock-in period for Axis Large Cap Fund?
+  - Tell me the lock-in period for Axis Large Cap Fund?
+- id: large-cap-riskometer
+  scheme: large_cap
+  topic: riskometer
+  answer: Axis Large Cap Fund's Riskometer level is Very High, and its benchmark's Riskometer level is also Very High.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - riskometer
+  - risk level
+  - how risky
+  question_patterns:
+  - What is the riskometer of Axis Large Cap Fund?
+  - Tell me the riskometer of Axis Large Cap Fund?
+- id: large-cap-benchmark
+  scheme: large_cap
+  topic: benchmark
+  answer: The benchmark for Axis Large Cap Fund is the BSE 100 TRI.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - benchmark
+  - which index
+  question_patterns:
+  - What is the benchmark of Axis Large Cap Fund?
+  - Tell me the benchmark of Axis Large Cap Fund?
+- id: large-cap-fund-manager
+  scheme: large_cap
+  topic: fund_manager
+  answer: Axis Large Cap Fund is managed by Shreyash Devalkar (since 23 November 2016), Krishnaa N (since 1 March 2024) and
+    Jayesh Sundar (since 4 November 2024).
+  source_id: axis-large-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - fund manager
+  - who manages
+  - managed by
+  question_patterns:
+  - Who manages Axis Large Cap Fund?
+  - Who is the fund manager of Axis Large Cap Fund?
+- id: large-cap-aum
+  scheme: large_cap
+  topic: aum
+  answer: Axis Large Cap Fund's assets under management were ₹29,675.48 crore as on 31 October 2026.
+  source_id: axis-large-cap-page
+  as_of: '2026-10-31'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - AUM
+  - assets under management
+  - fund size
+  question_patterns:
+  - What is the AUM of Axis Large Cap Fund?
+  - Tell me the AUM of Axis Large Cap Fund?
+- id: large-cap-nav
+  scheme: large_cap
+  topic: nav
+  answer: The NAV of Axis Large Cap Fund – Direct Plan was ₹75.21 as on 4 December 2026.
+  source_id: axis-large-cap-page
+  as_of: '2026-12-04'
+  keywords:
+  - Axis Large Cap Fund
+  - large cap fund
+  - Direct Plan
+  - Growth
+  - NAV
+  - net asset value
+  question_patterns:
+  - What is the NAV of Axis Large Cap Fund?
+  - Tell me the NAV of Axis Large Cap Fund?
+- id: flexi-cap-category
+  scheme: flexi_cap
+  topic: category
+  answer: Axis Flexi Cap Fund is an open-ended equity scheme that invests across large-cap, mid-cap and small-cap stocks,
+    and this assistant covers its Direct Plan – Growth option.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - kind of fund
+  - type of fund
+  - category
+  question_patterns:
+  - What kind of fund is Axis Flexi Cap Fund?
+  - What kind of fund is Axis Flexi Cap Fund?
+- id: flexi-cap-objective
+  scheme: flexi_cap
+  topic: objective
+  answer: Its investment objective is long-term capital appreciation by investing in a dynamic mix of equity and equity-related
+    instruments across market capitalisations.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - objective
+  - aim
+  question_patterns:
+  - What is the investment objective of Axis Flexi Cap Fund?
+  - Tell me the investment objective of Axis Flexi Cap Fund?
+- id: flexi-cap-expense-ratio
+  scheme: flexi_cap
+  topic: expense_ratio
+  answer: The base expense ratio for Axis Flexi Cap Fund – Direct Plan is 0.62%, as on 3 December 2026.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - expense ratio
+  - TER
+  - fees
+  - charges
+  question_patterns:
+  - What is the expense ratio of Axis Flexi Cap Fund Direct Plan?
+  - Tell me the expense ratio of Axis Flexi Cap Fund Direct Plan?
+- id: flexi-cap-exit-load
+  scheme: flexi_cap
+  topic: exit_load
+  answer: Axis Flexi Cap Fund – Direct Plan has an exit load of NIL.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - exit load
+  - redemption fee
+  question_patterns:
+  - What is the exit load for Axis Flexi Cap Fund Direct Plan?
+  - Tell me the exit load for Axis Flexi Cap Fund Direct Plan?
+- id: flexi-cap-minimum-investment
+  scheme: flexi_cap
+  topic: minimum_investment
+  answer: The minimum lump-sum and additional investment in Axis Flexi Cap Fund – Direct Plan is ₹100, while the minimum monthly
+    SIP is ₹100 and the minimum daily SIP is ₹10.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - minimum SIP
+  - minimum investment
+  - lumpsum
+  question_patterns:
+  - What is the minimum SIP for Axis Flexi Cap Fund?
+  - Tell me the minimum SIP for Axis Flexi Cap Fund?
+- id: flexi-cap-lock-in
+  scheme: flexi_cap
+  topic: lock_in
+  answer: Axis Flexi Cap Fund is an open-ended scheme, and its official scheme page does not state any lock-in period.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - lock-in
+  - locked
+  - when can I redeem
+  question_patterns:
+  - What is the lock-in period for Axis Flexi Cap Fund?
+  - Tell me the lock-in period for Axis Flexi Cap Fund?
+- id: flexi-cap-riskometer
+  scheme: flexi_cap
+  topic: riskometer
+  answer: Axis Flexi Cap Fund's Riskometer level is Very High, and its benchmark's Riskometer level is also Very High.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - riskometer
+  - risk level
+  - how risky
+  question_patterns:
+  - What is the riskometer of Axis Flexi Cap Fund?
+  - Tell me the riskometer of Axis Flexi Cap Fund?
+- id: flexi-cap-benchmark
+  scheme: flexi_cap
+  topic: benchmark
+  answer: The benchmark for Axis Flexi Cap Fund is the NIFTY 500 TRI.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - benchmark
+  - which index
+  question_patterns:
+  - What is the benchmark of Axis Flexi Cap Fund?
+  - Tell me the benchmark of Axis Flexi Cap Fund?
+- id: flexi-cap-fund-manager
+  scheme: flexi_cap
+  topic: fund_manager
+  answer: Axis Flexi Cap Fund is managed by Krishnaa N (since 1 March 2024) and Sachin Relekar (since 1 February 2024).
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - fund manager
+  - who manages
+  - managed by
+  question_patterns:
+  - Who manages Axis Flexi Cap Fund?
+  - Who is the fund manager of Axis Flexi Cap Fund?
+- id: flexi-cap-aum
+  scheme: flexi_cap
+  topic: aum
+  answer: Axis Flexi Cap Fund's assets under management were ₹13,100.33 crore as on 31 October 2026.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-10-31'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - AUM
+  - assets under management
+  - fund size
+  question_patterns:
+  - What is the AUM of Axis Flexi Cap Fund?
+  - Tell me the AUM of Axis Flexi Cap Fund?
+- id: flexi-cap-nav
+  scheme: flexi_cap
+  topic: nav
+  answer: The NAV of Axis Flexi Cap Fund – Direct Plan was ₹33.04 as on 4 December 2026.
+  source_id: axis-flexi-cap-page
+  as_of: '2026-12-04'
+  keywords:
+  - Axis Flexi Cap Fund
+  - flexi cap fund
+  - flexicap
+  - Direct Plan
+  - Growth
+  - NAV
+  - net asset value
+  question_patterns:
+  - What is the NAV of Axis Flexi Cap Fund?
+  - Tell me the NAV of Axis Flexi Cap Fund?
+- id: elss-category
+  scheme: elss
+  topic: category
+  answer: Axis ELSS Tax Saver Fund is an open-ended equity-linked saving scheme (ELSS) with a statutory lock-in of three years
+    and tax benefits, and this assistant covers its Direct Plan – Growth option.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - kind of fund
+  - type of fund
+  - category
+  question_patterns:
+  - What kind of fund is Axis ELSS Tax Saver Fund?
+  - What kind of fund is Axis ELSS Tax Saver Fund?
+- id: elss-objective
+  scheme: elss
+  topic: objective
+  answer: Its investment objective is to generate income and long-term capital appreciation from a diversified portfolio predominantly
+    of equity and equity-related securities.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - objective
+  - aim
+  question_patterns:
+  - What is the investment objective of Axis ELSS Tax Saver Fund?
+  - Tell me the investment objective of Axis ELSS Tax Saver Fund?
+- id: elss-expense-ratio
+  scheme: elss
+  topic: expense_ratio
+  answer: The base expense ratio for Axis ELSS Tax Saver Fund – Direct Plan is 0.72%, as on 3 December 2026.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - expense ratio
+  - TER
+  - fees
+  - charges
+  question_patterns:
+  - What is the expense ratio of Axis ELSS Tax Saver Fund Direct Plan?
+  - Tell me the expense ratio of Axis ELSS Tax Saver Fund Direct Plan?
+- id: elss-exit-load
+  scheme: elss
+  topic: exit_load
+  answer: Axis ELSS Tax Saver Fund – Direct Plan lists its exit load as N/A, and redemptions remain subject to the scheme's
+    statutory three-year lock-in.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - exit load
+  - redemption fee
+  question_patterns:
+  - What is the exit load for Axis ELSS Tax Saver Fund Direct Plan?
+  - Tell me the exit load for Axis ELSS Tax Saver Fund Direct Plan?
+- id: elss-minimum-investment
+  scheme: elss
+  topic: minimum_investment
+  answer: The minimum lump-sum, additional and monthly SIP investment in Axis ELSS Tax Saver Fund – Direct Plan is ₹500, and
+    the minimum daily SIP is also ₹500.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - minimum SIP
+  - minimum investment
+  - lumpsum
+  question_patterns:
+  - What is the minimum SIP for Axis ELSS Tax Saver Fund?
+  - Tell me the minimum SIP for Axis ELSS Tax Saver Fund?
+- id: elss-lock-in
+  scheme: elss
+  topic: lock_in
+  answer: Axis ELSS Tax Saver Fund carries a statutory lock-in of three years.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - lock-in
+  - locked
+  - when can I redeem
+  question_patterns:
+  - What is the lock-in period for Axis ELSS Tax Saver Fund?
+  - Tell me the lock-in period for Axis ELSS Tax Saver Fund?
+- id: elss-riskometer
+  scheme: elss
+  topic: riskometer
+  answer: Axis ELSS Tax Saver Fund's Riskometer level is Very High, and its benchmark's Riskometer level is also Very High.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - riskometer
+  - risk level
+  - how risky
+  question_patterns:
+  - What is the riskometer of Axis ELSS Tax Saver Fund?
+  - Tell me the riskometer of Axis ELSS Tax Saver Fund?
+- id: elss-benchmark
+  scheme: elss
+  topic: benchmark
+  answer: The benchmark for Axis ELSS Tax Saver Fund is the NIFTY 500 TRI.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - benchmark
+  - which index
+  question_patterns:
+  - What is the benchmark of Axis ELSS Tax Saver Fund?
+  - Tell me the benchmark of Axis ELSS Tax Saver Fund?
+- id: elss-fund-manager
+  scheme: elss
+  topic: fund_manager
+  answer: Axis ELSS Tax Saver Fund is managed by Shreyash Devalkar and Ashish Naik, both since 4 August 2023.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - fund manager
+  - who manages
+  - managed by
+  question_patterns:
+  - Who manages Axis ELSS Tax Saver Fund?
+  - Who is the fund manager of Axis ELSS Tax Saver Fund?
+- id: elss-aum
+  scheme: elss
+  topic: aum
+  answer: Axis ELSS Tax Saver Fund's assets under management were ₹30,449.56 crore as on 31 October 2026.
+  source_id: axis-elss-page
+  as_of: '2026-10-31'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - AUM
+  - assets under management
+  - fund size
+  question_patterns:
+  - What is the AUM of Axis ELSS Tax Saver Fund?
+  - Tell me the AUM of Axis ELSS Tax Saver Fund?
+- id: elss-nav
+  scheme: elss
+  topic: nav
+  answer: The NAV of Axis ELSS Tax Saver Fund – Direct Plan was ₹118.5172 as on 4 December 2026.
+  source_id: axis-elss-page
+  as_of: '2026-12-04'
+  keywords:
+  - Axis ELSS Tax Saver Fund
+  - ELSS
+  - tax saver fund
+  - 3-year lock-in
+  - Direct Plan
+  - Growth
+  - NAV
+  - net asset value
+  question_patterns:
+  - What is the NAV of Axis ELSS Tax Saver Fund?
+  - Tell me the NAV of Axis ELSS Tax Saver Fund?
+- id: elss-tax-benefit
+  scheme: elss
+  topic: elss_tax
+  answer: Axis ELSS Tax Saver Fund is described by Axis Mutual Fund as offering Section 80C tax benefits under the old tax
+    regime.
+  source_id: axis-elss-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis ELSS tax benefit
+  - Section 80C
+  - 80C
+  - old tax regime
+  - tax saving
+  question_patterns:
+  - Does Axis ELSS offer Section 80C benefits?
+  - Is Axis ELSS tax saving available in the old regime?
+- id: midcap-category
+  scheme: midcap
+  topic: category
+  answer: Axis Mid Cap Fund is an open-ended equity scheme that predominantly invests in mid-cap stocks, and this assistant
+    covers its Direct Plan – Growth option.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - kind of fund
+  - type of fund
+  - category
+  question_patterns:
+  - What kind of fund is Axis Mid Cap Fund?
+  - What kind of fund is Axis Mid Cap Fund?
+- id: midcap-objective
+  scheme: midcap
+  topic: objective
+  answer: Its investment objective is long-term capital appreciation by investing predominantly in equity and equity-related
+    instruments of mid-cap companies.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - objective
+  - aim
+  question_patterns:
+  - What is the investment objective of Axis Mid Cap Fund?
+  - Tell me the investment objective of Axis Mid Cap Fund?
+- id: midcap-expense-ratio
+  scheme: midcap
+  topic: expense_ratio
+  answer: The base expense ratio for Axis Mid Cap Fund – Direct Plan is 0.48%, as on 3 December 2026.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - expense ratio
+  - TER
+  - fees
+  - charges
+  question_patterns:
+  - What is the expense ratio of Axis Mid Cap Fund Direct Plan?
+  - Tell me the expense ratio of Axis Mid Cap Fund Direct Plan?
+- id: midcap-exit-load
+  scheme: midcap
+  topic: exit_load
+  answer: Axis Mid Cap Fund – Direct Plan charges a 1% exit load if redeemed or switched out within three months, except that
+    10% of the investment is nil; no exit load applies after three months.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - exit load
+  - redemption fee
+  question_patterns:
+  - What is the exit load for Axis Mid Cap Fund Direct Plan?
+  - Tell me the exit load for Axis Mid Cap Fund Direct Plan?
+- id: midcap-minimum-investment
+  scheme: midcap
+  topic: minimum_investment
+  answer: The minimum lump-sum and additional investment in Axis Mid Cap Fund – Direct Plan is ₹100, while the minimum monthly
+    SIP is ₹100 and the minimum daily SIP is ₹10.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - minimum SIP
+  - minimum investment
+  - lumpsum
+  question_patterns:
+  - What is the minimum SIP for Axis Mid Cap Fund?
+  - Tell me the minimum SIP for Axis Mid Cap Fund?
+- id: midcap-lock-in
+  scheme: midcap
+  topic: lock_in
+  answer: Axis Mid Cap Fund is an open-ended scheme, and its official scheme page does not state any lock-in period.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - lock-in
+  - locked
+  - when can I redeem
+  question_patterns:
+  - What is the lock-in period for Axis Mid Cap Fund?
+  - Tell me the lock-in period for Axis Mid Cap Fund?
+- id: midcap-riskometer
+  scheme: midcap
+  topic: riskometer
+  answer: Axis Mid Cap Fund's Riskometer level is Very High, and its benchmark's Riskometer level is also Very High.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - riskometer
+  - risk level
+  - how risky
+  question_patterns:
+  - What is the riskometer of Axis Mid Cap Fund?
+  - Tell me the riskometer of Axis Mid Cap Fund?
+- id: midcap-benchmark
+  scheme: midcap
+  topic: benchmark
+  answer: The benchmark for Axis Mid Cap Fund is the BSE Midcap 150 TRI.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - benchmark
+  - which index
+  question_patterns:
+  - What is the benchmark of Axis Mid Cap Fund?
+  - Tell me the benchmark of Axis Mid Cap Fund?
+- id: midcap-fund-manager
+  scheme: midcap
+  topic: fund_manager
+  answer: Axis Mid Cap Fund is managed by Shreyash Devalkar (since 23 November 2016), Nitin Arora (since 3 August 2023) and
+    Krishnaa N (since 1 March 2024).
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-03'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - fund manager
+  - who manages
+  - managed by
+  question_patterns:
+  - Who manages Axis Mid Cap Fund?
+  - Who is the fund manager of Axis Mid Cap Fund?
+- id: midcap-aum
+  scheme: midcap
+  topic: aum
+  answer: Axis Mid Cap Fund's assets under management were ₹33,309.32 crore as on 31 October 2026.
+  source_id: axis-mid-cap-page
+  as_of: '2026-10-31'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - AUM
+  - assets under management
+  - fund size
+  question_patterns:
+  - What is the AUM of Axis Mid Cap Fund?
+  - Tell me the AUM of Axis Mid Cap Fund?
+- id: midcap-nav
+  scheme: midcap
+  topic: nav
+  answer: The NAV of Axis Mid Cap Fund – Direct Plan was ₹147.36 as on 4 December 2026.
+  source_id: axis-mid-cap-page
+  as_of: '2026-12-04'
+  keywords:
+  - Axis Mid Cap Fund
+  - Axis Midcap Fund
+  - mid cap fund
+  - midcap fund
+  - Direct Plan
+  - Growth
+  - NAV
+  - net asset value
+  question_patterns:
+  - What is the NAV of Axis Mid Cap Fund?
+  - Tell me the NAV of Axis Mid Cap Fund?
+- id: general-account-statement
+  scheme: general
+  topic: account_statement
+  answer: 'Axis Mutual Fund lists five ways to get an account statement: the website with or without login, the Axis MF Easy
+    App, Easy Call on 1800221322, SMS “SOA” to 9212010033 from your registered mobile number, or an email request to accountstatement@axismf.com.'
+  source_id: axis-account-statement
+  as_of: '2026-12-05'
+  keywords:
+  - Axis account statement
+  - download statement
+  - statement of account
+  - CAS
+  - Easy Call
+  - SMS SOA
+  - accountstatement@axismf.com
+  question_patterns:
+  - How do I download my Axis Mutual Fund account statement?
+  - How can I get an account statement from Axis MF?
+- id: general-capital-gains
+  scheme: general
+  topic: capital_gains
+  answer: Axis Mutual Fund's Digital Services Guide lists capital gains/loss statement requests by email and download, and
+    the AxisMF app includes capital gains under Statement Downloads.
+  source_id: axis-digital-guide
+  as_of: '2026-12-05'
+  keywords:
+  - Axis capital gains statement
+  - capital loss statement
+  - statement downloads
+  - AxisMF app
+  - email
+  question_patterns:
+  - How do I download my capital gains statement from Axis Mutual Fund?
+  - How can I get a capital gain and loss statement from Axis MF?
+- id: general-check-ter
+  scheme: general
+  topic: ter_check
+  answer: Axis Mutual Fund publishes a Total Expense Ratio tool where investors can select the scheme and plan option and
+    view or download current TER information.
+  source_id: axis-ter-information
+  as_of: '2026-12-05'
+  keywords:
+  - check TER
+  - Axis expense ratio tool
+  - total expense ratio page
+  - download TER
+  question_patterns:
+  - Where can I check the latest TER of Axis funds?
+  - How do I verify an Axis Mutual Fund expense ratio?
+- id: general-riskometer
+  scheme: general
+  topic: riskometer_meaning
+  answer: SEBI describes the Riskometer as a mandatory visual tool that depicts a mutual fund scheme's risk level, ranging
+    from low to very high.
+  source_id: sebi-riskometer
+  as_of: '2026-12-05'
+  keywords:
+  - riskometer meaning
+  - what is a riskometer
+  - SEBI riskometer
+  - risk level
+  question_patterns:
+  - What is a Riskometer?
+  - What does the Riskometer mean?
+- id: general-expense-ratio
+  scheme: general
+  topic: expense_ratio_meaning
+  answer: The Total Expense Ratio is the annual charge an Asset Management Company levies to manage a scheme, expressed as
+    a percentage of assets, and it is deducted from the scheme's assets rather than billed separately.
+  source_id: sebi-investing-mf
+  as_of: '2026-12-05'
+  keywords:
+  - expense ratio meaning
+  - total expense ratio
+  - TER
+  - what is expense ratio
+  question_patterns:
+  - What is an expense ratio in a mutual fund?
+  - What does total expense ratio mean?
+- id: general-exit-load
+  scheme: general
+  topic: exit_load_meaning
+  answer: SEBI's investor guide describes an exit load as a fee charged if an investor redeems before a specified period,
+    and it varies by scheme.
+  source_id: sebi-investing-mf
+  as_of: '2026-12-05'
+  keywords:
+  - exit load meaning
+  - what is exit load
+  - redemption fee
+  question_patterns:
+  - What is an exit load?
+  - What does exit load mean in a mutual fund?
+- id: general-nav-meaning
+  scheme: general
+  topic: nav_meaning
+  answer: NAV is the market value of a scheme's securities divided by its total number of units, and AMFI notes that mutual
+    funds disclose NAV daily.
+  source_id: amfi-investor-faqs
+  as_of: '2026-12-05'
+  keywords:
+  - NAV meaning
+  - net asset value
+  - what is NAV
+  - daily disclosure
+  question_patterns:
+  - What is NAV in a mutual fund?
+  - How is the NAV of a mutual fund calculated?
+- id: general-folio-statement
+  scheme: general
+  topic: folio
+  answer: A folio number is the account number under which a mutual fund investor's units are recorded, and a Consolidated
+    Account Statement covers holdings across fund houses and is issued monthly.
+  source_id: amfi-investor-faqs
+  as_of: '2026-12-05'
+  keywords:
+  - folio number
+  - account number
+  - consolidated account statement
+  - CAS
+  question_patterns:
+  - What is a folio number in a mutual fund?
+  - What is a Consolidated Account Statement?
+- id: general-mutual-fund
+  scheme: general
+  topic: mutual_fund_basics
+  answer: A mutual fund collects money from many investors and invests it as a single pool in a portfolio of securities, with
+    each investor owning units proportionate to their investment.
+  source_id: sebi-investing-mf
+  as_of: '2026-12-05'
+  keywords:
+  - what is a mutual fund
+  - pooled investment
+  - units
+  - securities
+  question_patterns:
+  - What is a mutual fund?
+  - How does a mutual fund work?
+- id: general-direct-plan
+  scheme: general
+  topic: direct_plan
+  answer: SEBI's investor guide states that Direct and Regular plans of the same scheme hold identical portfolios, while the
+    Regular plan's expense ratio includes distributor commission.
+  source_id: sebi-investing-mf
+  as_of: '2026-12-05'
+  keywords:
+  - direct plan vs regular plan
+  - distributor commission
+  - identical portfolio
+  question_patterns:
+  - What is the difference between a Direct plan and a Regular plan?
+  - Do Direct and Regular plans have different portfolios?
+- id: general-kim
+  scheme: general
+  topic: scheme_documents
+  answer: A Key Information Memorandum sets out the information that a prospective investor ought to know before investing
+    in a scheme.
+  source_id: axis-large-cap-kim
+  as_of: '2026-11-27'
+  keywords:
+  - Key Information Memorandum
+  - KIM
+  - scheme documents
+  - before investing
+  question_patterns:
+  - What is a Key Information Memorandum?
+  - What is a KIM in a mutual fund?
+- id: general-cutoff
+  scheme: general
+  topic: cutoff
+  answer: AMFI states that the cut-off time for purchase transactions in mutual fund schemes, other than liquid schemes, is
+    3:00 p.m.; an application received after that gets the next business day's NAV.
+  source_id: amfi-investor-faqs
+  as_of: '2026-12-05'
+  keywords:
+  - cut-off time
+  - cutoff
+  - 3 pm
+  - NAV applicability
+  question_patterns:
+  - What is the cut-off time for buying mutual fund units?
+  - If I invest after 3 pm, which NAV applies?

@@ -1,0 +1,109 @@
+# Runtime configuration. Secrets live only in .env and are never committed.
+project:
+  name: "Axis MF Assistant"
+  selected_product: "Groww"
+  amc: "Axis Mutual Fund"
+  version: "1.0.0"
+  disclaimer: "Facts-only. No investment advice."
+  scheme_keys: [large_cap, flexi_cap, elss, midcap]
+
+paths:
+  sources: "config/sources.yaml"
+  facts: "config/facts.yaml"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  loaded_pages: "data/processed/loaded_pages.json"
+  loading_report: "data/processed/loading_report.json"
+  chunks_json: "data/chunks/chunks.json"
+  chunk_report: "data/chunks/chunking_report.json"
+  chunks_jsonl: "data/processed/chunks.jsonl"
+  embeddings_npy: "data/embeddings/embeddings.npy"
+  embedding_metadata: "data/embeddings/embedding_metadata.json"
+  source_csv: "sources.csv"
+  ingestion_report: "data/ingestion_report.json"
+  chroma_dir: "chroma_db"
+  retrieval_logs_dir: "data/retrieval_logs"
+  answer_logs_dir: "data/answer_logs"
+  manifest: "data/manifest.json"
+  test_questions: "evaluation/test_questions.json"
+  evaluation_results: "evaluation/evaluation_results.json"
+  evaluation_report: "evaluation/evaluation_report.md"
+  retrieval_trace: "evaluation/retrieval_trace.json"
+  sample_qa: "evaluation/sample_qa.md"
+
+source_policy:
+  allowed_domains:
+    - "www.axismf.com"
+    - "www.sebi.gov.in"
+    - "investor.sebi.gov.in"
+    - "www.amfiindia.com"
+  min_sources: 15
+  max_sources: 25
+  require_https: true
+  max_bytes: 32000000
+  request_timeout_seconds: 60
+  user_agent: "AxisMF-Assistant/1.0 (controlled-source RAG prototype)"
+
+ingestion:
+  html_max_chars: 120000
+  pdf_max_pages: 160
+  chunk_size: 850
+  chunk_overlap: 140
+  min_chunk_chars: 80
+
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+  normalize: true
+  collection_name: "axis_mf_faq"
+
+retrieval:
+  top_k: 6
+  candidate_k: 24
+  min_score: 0.24
+
+llm:
+  provider: "groq"
+  model: "qwen/qwen3.8-27b"
+  temperature: 0.0
+  max_tokens: 220
+  timeout_seconds: 35
+  fallback_to_extractive: true
+  providers:
+    groq:
+      base_url: "https://api.groq.com/openai/v1"
+      api_key_env: "GROQ_API_KEY"
+      style: openai
+    openai:
+      base_url: "https://api.openai.com/v1"
+      api_key_env: "OPENAI_API_KEY"
+      style: openai
+    gemini:
+      base_url: "https://generativelanguage.googleapis.com/v1beta"
+      api_key_env: "GEMINI_API_KEY"
+      style: gemini
+    anthropic:
+      base_url: "https://api.anthropic.com/v1"
+      api_key_env: "ANTHROPIC_API_KEY"
+      style: anthropic
+    mistral:
+      base_url: "https://api.mistral.ai/v1"
+      api_key_env: "MISTRAL_API_KEY"
+      style: openai
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+  max_question_chars: 500
+
+privacy:
+  log_raw_questions: false
+  log_answers: false
+  # Retrieval traces store only hashed queries, chunk IDs, scores and source IDs.
+  log_retrieval_traces: true
+
+evaluation:
+  top_k: 5

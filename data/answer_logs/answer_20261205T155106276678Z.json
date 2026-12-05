@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T15:51:06.276579+00:00",
+  "query": "What is the lock-in period for Axis ELSS Tax Saver Fund?",
+  "response_type": "factual",
+  "answer": "Axis ELSS Tax Saver Fund has a statutory lock-in period of three years. This means investors cannot redeem their units for a minimum duration of 36 months from the time of investment.",
+  "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+  "source_title": "Axis ELSS Tax Saver Fund – NAV, Returns & Holdings",
+  "supporting_chunk_ids": [
+    "fact-elss-lock-in",
+    "axis-elss-page-p000-s022-c004",
+    "axis-elss-page-p000-s000-c000"
+  ],
+  "generation_mode": "llm",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

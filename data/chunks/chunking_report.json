@@ -1,0 +1,52 @@
+{
+  "strategy": "section-aware + recursive character windows with overlap",
+  "chunk_size": 850,
+  "chunk_overlap": 140,
+  "min_chunk_chars": 80,
+  "total_chunks": 678,
+  "official_document_chunks": 621,
+  "verified_fact_chunks": 57,
+  "unique_chunk_ids": 678,
+  "duplicate_text_chunks": 16,
+  "average_characters": 689.85,
+  "min_characters": 81,
+  "max_characters": 950,
+  "by_source": {
+    "amfi-investor-faqs": 28,
+    "amfi-understanding-mf": 51,
+    "axis-account-statement": 8,
+    "axis-digital-guide": 7,
+    "axis-elss-kim": 43,
+    "axis-elss-leaflet": 15,
+    "axis-elss-page": 38,
+    "axis-flexi-cap-kim": 49,
+    "axis-flexi-cap-leaflet": 15,
+    "axis-flexi-cap-page": 36,
+    "axis-large-cap-kim": 45,
+    "axis-large-cap-leaflet": 15,
+    "axis-large-cap-page": 72,
+    "axis-mid-cap-kim": 44,
+    "axis-mid-cap-leaflet": 14,
+    "axis-mid-cap-page": 42,
+    "axis-ter-information": 2,
+    "sebi-investing-mf": 32,
+    "sebi-investor-education-mf": 45,
+    "sebi-mf-faq": 69,
+    "sebi-riskometer": 8
+  },
+  "by_chunk_type": {
+    "official_document": 621,
+    "verified_fact": 57
+  },
+  "by_scheme": {
+    "elss": 96,
+    "flexi_cap": 100,
+    "general": 251,
+    "large_cap": 131,
+    "midcap": 100
+  },
+  "note": "Verified fact cards are included alongside official document chunks so a precise, source-backed answer can be selected without mixing plans or schemes.",
+  "generated_at_utc": "2026-12-05T15:06:53.758553+00:00",
+  "chunks_file": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/chunks/chunks.json",
+  "chunks_jsonl": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/processed/chunks.jsonl"
+}

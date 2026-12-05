@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T15:30:41.810358+00:00",
+  "query": "What is the current riskometer of Axis Large Cap Fund?",
+  "response_type": "factual",
+  "answer": "Axis Large Cap Fund's Riskometer level is Very High, and its benchmark's Riskometer level is also Very High.",
+  "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+  "source_title": "Axis Large Cap Fund – NAV, Returns & Holdings",
+  "supporting_chunk_ids": [
+    "fact-large-cap-riskometer",
+    "axis-large-cap-page-p000-s000-c000",
+    "axis-large-cap-leaflet-p001-s000-c001"
+  ],
+  "generation_mode": "extractive",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

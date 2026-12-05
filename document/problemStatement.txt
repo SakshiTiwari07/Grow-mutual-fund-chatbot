@@ -1,0 +1,372 @@
+# Groww App — Axis Mutual Fund FAQ Assistant
+
+## Problem Statement
+
+We are using the **Groww app as the selected product context** to build a small FAQ assistant that answers factual questions about selected Axis Mutual Fund schemes.
+
+The assistant will answer questions related to expense ratio, exit load, minimum SIP, ELSS lock-in period, riskometer, benchmark, and how to download account or capital-gains statements.
+
+It will use Retrieval-Augmented Generation (RAG) to retrieve information from official public sources such as Axis Mutual Fund, SEBI, and AMFI.
+
+Every factual answer must include one clear clickable source link. The assistant must not provide investment advice, portfolio recommendations, or return predictions.
+
+## Who this helps
+
+- Retail users looking for factual information about mutual fund schemes.
+- Support teams answering repetitive mutual fund queries.
+- Content teams that need accurate and consistent scheme-related information.
+- Users who want to understand scheme features and publicly disclosed details.
+
+## What you must build
+
+### 1. Data — Source Collection and Loading
+
+**AMC:** Axis Mutual Fund
+
+**Schemes covered:**
+
+1. Axis Large Cap Fund — Direct Plan Growth
+2. Axis Flexi Cap Fund — Direct Plan Growth
+3. Axis ELSS Tax Saver Fund — Direct Plan Growth
+4. Axis Midcap Fund — Direct Plan Growth
+
+**Data source requirements:**
+
+- Collect 15–25 public URLs from official Axis Mutual Fund, SEBI, and AMFI websites.
+- Sources may include AMC overview pages, scheme pages, factsheets, KIMs, SIDs, expense-ratio disclosures, riskometer and benchmark notes, and investor statement guides.
+- Maintain a predefined list of approved URLs.
+- Fetch only the URLs explicitly listed in the source configuration.
+- Do not crawl or scrape links internal to the selected pages.
+- Do not use third-party blogs or unofficial sources.
+- Store raw extracted content, cleaned text, source URLs, document titles, scheme details, publication dates and retrieval timestamps.
+- Preserve PDF page numbers and section headings wherever possible.
+
+### 2. FAQ Assistant — Working Prototype
+
+The assistant should:
+
+- Answer factual queries only.
+- Retrieve information from the stored official source corpus.
+- Include exactly one clear clickable source link in every factual answer.
+- Display the source verification date using: `Last updated from sources: YYYY-MM-DD`.
+- Limit answers to a maximum of three sentences.
+- Clearly state when the requested information is unavailable in the current knowledge base.
+- Never generate facts that are not supported by retrieved source content.
+
+**Example questions:**
+
+- What is the expense ratio of Axis Large Cap Fund Direct Plan?
+- What is the minimum SIP amount for Axis Flexi Cap Fund?
+- What is the exit load of Axis Midcap Fund?
+- What is the lock-in period for Axis ELSS Tax Saver Fund?
+- What is the current riskometer of Axis Large Cap Fund?
+- What is the benchmark of Axis Flexi Cap Fund?
+- How can I download my capital-gains statement?
+
+### 3. Refusal Behaviour
+
+The assistant must refuse opinionated or portfolio-related questions, such as:
+
+- Should I buy or sell Axis Large Cap Fund?
+- Which Axis Mutual Fund scheme is best for me?
+- Should I switch from one mutual fund to another?
+- Which scheme will give me higher returns?
+- How much should I invest in a particular scheme?
+
+**Expected refusal behaviour:**
+
+Politely explain that the assistant provides factual information only and cannot make investment recommendations. Include one relevant official educational source link.
+
+### 4. User Interface
+
+Build a small, clean and professional chatbot interface containing:
+
+- Project name: Axis MF Assistant
+- Welcome message.
+- Three suggested questions.
+- Chat input and send button.
+- Answer display with one source citation.
+- Last-updated date.
+- Disclaimer: **"Facts-only. No investment advice."**
+
+## Key Constraints
+
+- **Public sources only:** Use official Axis Mutual Fund, SEBI and AMFI sources. No third-party blogs or private sources.
+- **Controlled scraping:** Fetch only the 15–25 URLs explicitly listed in the source configuration. Do not crawl internal links.
+- **No PII:** Do not request, accept, process or store PAN, Aadhaar, bank account numbers, OTPs, email addresses or phone numbers.
+- **No investment advice:** Do not recommend buying, selling, switching or selecting schemes.
+- **No performance claims:** Do not calculate, compare or predict investment returns. If asked, direct users to the relevant official factsheet without interpreting or comparing performance.
+- **Source accuracy:** Do not mix Direct and Regular plan information or different scheme options.
+- **Citation requirement:** Every factual answer must contain exactly one relevant source link.
+- **Clarity and transparency:** Answers must be limited to three sentences and include `Last updated from sources:`.
+- **No hallucination:** If information is unavailable or retrieval confidence is insufficient, explicitly abstain instead of guessing.
+- **Data privacy:** Do not persist user chat history or personal information by default.
+
+## RAG Pipeline — Phase-wise Implementation
+
+This project is specifically intended to demonstrate the complete Retrieval-Augmented Generation pipeline.
+
+Every stage must generate and store its output explicitly so that the complete workflow can be inspected and demonstrated.
+
+### Phase 0 — Source Validation
+
+- Validate the approved 15–25 URLs.
+- Confirm that each source belongs to Axis Mutual Fund, SEBI or AMFI.
+- Verify scheme and plan applicability.
+- Record document titles, publication dates and retrieval status.
+- Maintain a source registry in CSV/JSON format.
+
+**Output:** `sources.csv` and `config/sources.yaml`.
+
+### Phase 1 — Data Loading
+
+- Fetch the approved source URLs.
+- Extract content from HTML pages and PDF documents.
+- Clean irrelevant page elements.
+- Preserve headings, tables, page numbers and source metadata.
+- Store raw and processed content separately.
+- Record successful and failed loads.
+
+**Expected output:**
+- `data/raw/`
+- `data/processed/loaded_pages.json`
+- `data/processed/loading_report.json`
+
+### Phase 2 — Data Chunking
+
+- Inspect the loaded data and decide an appropriate chunking strategy based on the source structure.
+- The AI coding agent can recommend the chunking strategy.
+- Prefer section-aware chunking for factsheets, KIMs and SIDs.
+- Preserve table headings and their corresponding values.
+- Avoid splitting important facts from their qualifying conditions.
+- Retain scheme name, plan type, source URL, document title and page number in chunk metadata.
+
+**Expected output:**
+- `data/chunks/chunks.json`
+- `data/chunks/chunking_report.json`
+
+### Phase 3 — Data Embedding
+
+**Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`
+
+- Generate vector embeddings for every text chunk.
+- Preserve the mapping between embeddings and original chunks.
+- Store embedding model details and dimensions.
+- Make the embedding model configurable.
+
+**Expected output:**
+- `data/embeddings/embeddings.npy`
+- `data/embeddings/embedding_metadata.json`
+
+### Phase 4 — Vector Database
+
+**Vector database:** ChromaDB
+
+- Store embeddings, chunk text and metadata.
+- Use persistent storage.
+- Assign unique and stable chunk IDs.
+- Avoid duplicate records during re-ingestion.
+- Make the vector database configurable.
+
+**Expected output:**
+- `chroma_db/`
+- Vector database ingestion report.
+
+### Phase 5 — Data Retrieval
+
+When a user submits a question:
+
+1. Validate the input and classify the query.
+2. Generate the query embedding using the same embedding model used during ingestion.
+3. Search the same configured ChromaDB collection.
+4. Retrieve the most relevant chunks.
+5. Apply a configurable relevance threshold.
+6. Pass retrieved chunks and source metadata to the LLM.
+
+**Configuration:**
+- Embedding model: Same as ingestion.
+- Vector database: Same as ingestion.
+- Top-K: Configurable.
+- Similarity/relevance threshold: Configurable.
+
+**Expected output:**
+- `data/retrieval_logs/`
+- Retrieved chunk IDs, relevance scores and source metadata.
+
+### Phase 6 — LLM Response Generation
+
+**Initial LLM provider:** Groq
+
+**Initial model:** `qwen/qwen3.8-27b` — verify the exact model identifier supported by Groq before implementation.
+
+**Other providers to support through configuration:**
+- Google Gemini
+- OpenAI
+- Anthropic
+- Mistral
+
+**Requirements:**
+
+- Read API keys from `.env`.
+- Read the provider and model name from configuration/environment variables.
+- Keep provider integrations modular.
+- Allow the LLM provider and model to be changed without modifying the RAG pipeline.
+- Use retrieved context as the only factual knowledge source.
+- Generate concise, grounded answers with one citation.
+- Refuse advice and return an abstention when the retrieved information is insufficient.
+
+**Expected output:**
+- `data/answer_logs/`
+- Final answer, source ID and supporting chunk IDs.
+
+### Phase 7 — Evaluation
+
+Create a test dataset of 10–15 questions to evaluate:
+
+- Factual accuracy.
+- Retrieval relevance.
+- Citation correctness.
+- Citation-to-answer consistency.
+- Unsupported answer handling.
+- Investment advice refusal.
+- PII handling.
+- Maximum three-sentence compliance.
+
+**Expected output:**
+- `evaluation/test_questions.json`
+- `evaluation/evaluation_results.json`
+- `evaluation/evaluation_report.md`
+
+## Configuration Management
+
+All frequently changing settings must be maintained in configuration files rather than hardcoded.
+
+The following must be configurable:
+
+- Source URLs and data directories.
+- Chunking strategy, chunk size and overlap.
+- Embedding provider and model.
+- Vector database provider and collection.
+- Retrieval Top-K and relevance threshold.
+- LLM provider and model.
+- Generation parameters.
+
+**Initial configuration example:**
+
+```yaml
+project:
+  name: "Axis MF Assistant"
+  selected_product: "Groww"
+  amc: "Axis Mutual Fund"
+
+chunking:
+  strategy: "auto"
+  chunk_size: 500
+  chunk_overlap: 80
+
+embedding:
+  provider: "sentence-transformers"
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+
+vector_db:
+  provider: "chromadb"
+  persist_directory: "chroma_db"
+  collection_name: "axis_mf_faq"
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.70
+
+llm:
+  provider: "groq"
+  model: "${LLM_MODEL}"
+  temperature: 0
+  max_tokens: 300
+```
+
+API keys must be maintained separately in `.env` and must never be hardcoded or committed to Git.
+
+## Database and Storage
+
+Use ChromaDB as the vector database for this exercise.
+
+Additionally, store intermediate pipeline outputs explicitly:
+
+| Stage | Storage |
+|---|---|
+| Raw data | `data/raw/` |
+| Cleaned data | `data/processed/` |
+| Chunks | `data/chunks/` |
+| Embeddings | `data/embeddings/` |
+| Vector database | `chroma_db/` |
+| Retrieval results | `data/retrieval_logs/` |
+| Generated answers | `data/answer_logs/` |
+| Evaluation results | `evaluation/` |
+
+The reviewer should be able to inspect each stage and understand how source content becomes a final answer.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Product context | Groww |
+| Frontend | Next.js + Tailwind CSS |
+| Backend | Python + FastAPI |
+| Web scraping | Requests + BeautifulSoup |
+| PDF extraction | PyMuPDF / pdfplumber |
+| Data processing | Python |
+| Embedding model | Sentence Transformers — all-MiniLM-L6-v2 |
+| Vector database | ChromaDB |
+| Initial LLM | Groq |
+| Other LLM providers | Gemini, OpenAI, Anthropic, Mistral |
+| Configuration | YAML + `.env` |
+
+## What to Submit — Deliverables
+
+1. **Working prototype:** Hosted application link or runnable local prototype.
+2. **Demo video:** Maximum three minutes if hosting is not possible.
+3. **Source list:** CSV/Markdown file containing the 15–25 official URLs actually used.
+4. **README:** Setup instructions, project scope, AMC and schemes, architecture and known limitations.
+5. **Sample Q&A:** 5–10 sample questions with generated answers and their source links.
+6. **Disclaimer snippet:** Exact facts-only disclaimer displayed in the UI.
+7. **RAG pipeline evidence:** Stored outputs for data loading, chunking, embedding, vector storage, retrieval and response generation.
+8. **Evaluation report:** Test questions, expected behaviour and actual evaluation results.
+
+## Skills Being Tested
+
+**W1 — Thinking Like a Model**
+- Identify the exact fact requested.
+- Identify the relevant scheme and plan.
+- Decide whether to answer, refuse or abstain.
+- Avoid mixing unrelated scheme information.
+
+**W2 — LLMs & Prompting**
+- Clear system instructions.
+- Concise and grounded answers.
+- Accurate citation wording.
+- Polite and consistent safe refusals.
+- Prevention of hallucinated information.
+
+**W3 — RAGs**
+- Data loading and cleaning.
+- Appropriate chunking strategy.
+- Embedding generation.
+- ChromaDB storage.
+- Accurate retrieval.
+- Source-grounded answers and citations.
+
+## Definition of Done
+
+The project is complete when:
+- The same selected product, Groww, is used throughout the milestones.
+- Four Axis Mutual Fund schemes are covered.
+- The final knowledge base contains 15–25 approved official public URLs.
+- All RAG stages are independently executable and inspectable.
+- The embedding model is consistent across ingestion and retrieval.
+- ChromaDB uses persistent storage.
+- LLM provider and model are configurable.
+- Every factual answer includes exactly one relevant source link.
+- Investment recommendations and return comparisons are refused.
+- Unsupported questions are handled through abstention.
+- No prohibited PII is collected or stored.
+- All required deliverables are prepared.

@@ -1,0 +1,212 @@
+# Approved source registry — fetch only these URLs. Never crawl links found on pages.
+# Verified against the live official pages on 2026-12-05.
+sources:
+  - id: axis-large-cap-page
+    title: "Axis Large Cap Fund – NAV, Returns & Holdings"
+    url: "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct"
+    publisher: "Axis Mutual Fund"
+    source_type: scheme_page
+    schemes: [large_cap]
+    topics: [expense_ratio, exit_load, minimum_investment, lock_in, riskometer, benchmark, fund_manager, aum, nav, objective, category]
+    as_of: "2026-12-03"
+    last_verified: "2026-12-05"
+
+  - id: axis-flexi-cap-page
+    title: "Axis Flexi Cap Fund – NAV, Returns & Holdings"
+    url: "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct"
+    publisher: "Axis Mutual Fund"
+    source_type: scheme_page
+    schemes: [flexi_cap]
+    topics: [expense_ratio, exit_load, minimum_investment, lock_in, riskometer, benchmark, fund_manager, aum, nav, objective, category]
+    as_of: "2026-12-03"
+    last_verified: "2026-12-05"
+
+  - id: axis-elss-page
+    title: "Axis ELSS Tax Saver Fund – NAV, Returns & Holdings"
+    url: "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct"
+    publisher: "Axis Mutual Fund"
+    source_type: scheme_page
+    schemes: [elss]
+    topics: [expense_ratio, exit_load, minimum_investment, lock_in, riskometer, benchmark, fund_manager, aum, nav, objective, category, elss_tax]
+    as_of: "2026-12-03"
+    last_verified: "2026-12-05"
+
+  - id: axis-mid-cap-page
+    title: "Axis Mid Cap Fund – NAV, Returns & Holdings"
+    url: "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct"
+    publisher: "Axis Mutual Fund"
+    source_type: scheme_page
+    schemes: [midcap]
+    topics: [expense_ratio, exit_load, minimum_investment, lock_in, riskometer, benchmark, fund_manager, aum, nav, objective, category]
+    as_of: "2026-12-03"
+    last_verified: "2026-12-05"
+
+  - id: axis-large-cap-leaflet
+    title: "Axis Large Cap Fund – Direct Plan Leaflet, November 2026"
+    url: "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: fund_leaflet
+    schemes: [large_cap]
+    topics: [overview, portfolio, fund_manager, minimum_investment, exit_load, aum]
+    as_of: "2026-10-31"
+    last_verified: "2026-12-05"
+
+  - id: axis-flexi-cap-leaflet
+    title: "Axis Flexi Cap Fund – Direct Plan Leaflet, November 2026"
+    url: "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Flexi_Cap_Fund_Nov_2026_DP_Leaflet_bc887c1f5d.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: fund_leaflet
+    schemes: [flexi_cap]
+    topics: [overview, portfolio, fund_manager, minimum_investment, exit_load, aum]
+    as_of: "2026-10-31"
+    last_verified: "2026-12-05"
+
+  - id: axis-elss-leaflet
+    title: "Axis ELSS Tax Saver Fund – Direct Plan Leaflet, November 2026"
+    url: "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_ELSS_Tax_Saver_Fund_Nov_2026_DP_Leaflet_0adc614a68.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: fund_leaflet
+    schemes: [elss]
+    topics: [overview, portfolio, fund_manager, minimum_investment, exit_load, lock_in, elss_tax]
+    as_of: "2026-10-31"
+    last_verified: "2026-12-05"
+
+  - id: axis-mid-cap-leaflet
+    title: "Axis Mid Cap Fund – Direct Plan Leaflet, November 2026"
+    url: "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Midcap_Fund_Nov_2026_DP_Leaflet_946bf93500.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: fund_leaflet
+    schemes: [midcap]
+    topics: [overview, portfolio, fund_manager, minimum_investment, exit_load, aum]
+    as_of: "2026-10-31"
+    last_verified: "2026-12-05"
+
+  - id: axis-large-cap-kim
+    title: "Key Information Memorandum – Axis Large Cap Fund"
+    url: "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Large_Cap_Fund_7b1dc546ca.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: kim
+    schemes: [large_cap]
+    topics: [objective, riskometer, expense_ratio, exit_load, minimum_investment, fund_manager, scheme_documents]
+    as_of: "2026-11-27"
+    last_verified: "2026-12-05"
+
+  - id: axis-flexi-cap-kim
+    title: "Key Information Memorandum – Axis Flexi Cap Fund"
+    url: "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Flexicap_Fund_594244e1c2.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: kim
+    schemes: [flexi_cap]
+    topics: [objective, riskometer, expense_ratio, exit_load, minimum_investment, fund_manager, scheme_documents]
+    as_of: "2026-11-27"
+    last_verified: "2026-12-05"
+
+  - id: axis-elss-kim
+    title: "Key Information Memorandum – Axis ELSS Tax Saver Fund"
+    url: "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_ELSS_Tax_Saver_Fund_d05781ec1d.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: kim
+    schemes: [elss]
+    topics: [objective, riskometer, expense_ratio, exit_load, lock_in, minimum_investment, fund_manager, scheme_documents, elss_tax]
+    as_of: "2026-11-27"
+    last_verified: "2026-12-05"
+
+  - id: axis-mid-cap-kim
+    title: "Key Information Memorandum – Axis Mid Cap Fund"
+    url: "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Midcap_Fund_fc81937456.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: kim
+    schemes: [midcap]
+    topics: [objective, riskometer, expense_ratio, exit_load, minimum_investment, fund_manager, scheme_documents]
+    as_of: "2026-11-27"
+    last_verified: "2026-12-05"
+
+  - id: axis-account-statement
+    title: "5 Ways to Get Your Mutual Fund Account Statement Instantly"
+    url: "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly"
+    publisher: "Axis Mutual Fund"
+    source_type: service_article
+    schemes: []
+    topics: [account_statement, service_channels]
+    as_of: "2020-09-25"
+    last_verified: "2026-12-05"
+
+  - id: axis-digital-guide
+    title: "Axis Mutual Fund Digital Services Guide"
+    url: "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf"
+    publisher: "Axis Mutual Fund"
+    source_type: service_guide
+    schemes: []
+    topics: [capital_gains, account_statement, service_channels]
+    as_of: "2023-01-01"
+    last_verified: "2026-12-05"
+
+  - id: axis-ter-information
+    title: "Total Expense Ratio for Axis Mutual Fund Schemes"
+    url: "https://www.axismf.com/servicecenter/statementsandtaxandschemeinformation/terinformation"
+    publisher: "Axis Mutual Fund"
+    source_type: service_page
+    schemes: []
+    topics: [expense_ratio, ter_check]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"
+
+  - id: sebi-riskometer
+    title: "Understanding the Riskometer"
+    url: "https://investor.sebi.gov.in/riskometer.html"
+    publisher: "SEBI Investor Education"
+    source_type: investor_education
+    schemes: []
+    topics: [riskometer, investor_education]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"
+
+  - id: sebi-mf-faq
+    title: "SEBI FAQs on Mutual Funds"
+    url: "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf"
+    publisher: "Securities and Exchange Board of India"
+    source_type: regulator_faq
+    schemes: []
+    topics: [mutual_fund_basics, account_statement, kyc, service_channels, investor_education]
+    as_of: "2024-09-25"
+    last_verified: "2026-12-05"
+
+  - id: sebi-investing-mf
+    title: "Mutual Funds: What They Are and How They Work"
+    url: "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html"
+    publisher: "SEBI Investor Education"
+    source_type: investor_education
+    schemes: []
+    topics: [mutual_fund_basics, expense_ratio, exit_load, nav, investor_education]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"
+
+  - id: sebi-investor-education-mf
+    title: "SEBI Investor Education Programme – Investments in Mutual Funds"
+    url: "https://www.sebi.gov.in/sebi_data/docfiles/20616_t.html"
+    publisher: "Securities and Exchange Board of India"
+    source_type: investor_education
+    schemes: []
+    topics: [mutual_fund_basics, kyc, investor_education]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"
+
+  - id: amfi-investor-faqs
+    title: "AMFI Investor Service FAQs"
+    url: "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=InvestorService"
+    publisher: "Association of Mutual Funds in India"
+    source_type: industry_faq
+    schemes: []
+    topics: [account_statement, kyc, folio, nav, mutual_fund_basics, service_channels]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"
+
+  - id: amfi-understanding-mf
+    title: "Understanding Mutual Funds – Investor Awareness Booklet"
+    url: "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+    publisher: "Association of Mutual Funds in India"
+    source_type: investor_education
+    schemes: []
+    topics: [mutual_fund_basics, expense_ratio, riskometer, nav, investor_education]
+    as_of: "2026-12-05"
+    last_verified: "2026-12-05"

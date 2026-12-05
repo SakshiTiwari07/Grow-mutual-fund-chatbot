@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-05T15:06:57.664010+00:00",
+  "duration_seconds": 4.67,
+  "source_validation": {
+    "approved_source_count": 21,
+    "allowed_domains": [
+      "www.axismf.com",
+      "www.sebi.gov.in",
+      "investor.sebi.gov.in",
+      "www.amfiindia.com"
+    ],
+    "https_required": true,
+    "crawled_internal_links": false,
+    "source_registry": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/config/sources.yaml",
+    "sources_csv": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/sources.csv"
+  },
+  "stages": {
+    "fetch": {
+      "fetched": 21,
+      "successful": 21,
+      "failed": 0,
+      "pdf_sources": 11,
+      "html_sources": 10,
+      "manifest": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/manifest.json"
+    },
+    "load": {
+      "loaded_sources": 21,
+      "failed_sources": 0,
+      "total_characters": 379831,
+      "loaded_pages": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/processed/loaded_pages.json",
+      "loading_report": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/processed/loading_report.json"
+    },
+    "chunk": {
+      "chunk_size": 850,
+      "chunk_overlap": 140,
+      "official_document_chunks": 621,
+      "verified_fact_chunks": 57,
+      "total_chunks": 678,
+      "chunks_json": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/chunks/chunks.json",
+      "chunking_report": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/chunks/chunking_report.json"
+    },
+    "embed": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dimensions": 384,
+      "normalised": true,
+      "batch_size": 32,
+      "embeddings_npy": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/embeddings/embeddings.npy",
+      "embedding_metadata": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/embeddings/embedding_metadata.json"
+    },
+    "index": {
+      "backend": "ChromaDB persistent client",
+      "collection": "axis_mf_faq",
+      "vectors": 678,
+      "path": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/chroma_db",
+      "ingestion_report": "/Users/sakshi/Desktop/PM LEARNING/MUTUAL FUNDS FAQ/data/ingestion_report.json"
+    }
+  },
+  "hashes": {
+    "chunks_sha256": "4c98205979d5d8eb8ce3a16e2eb7698322dfce517b11114a62110500db09c0d5",
+    "embeddings_sha256": "3e5e70e38720060ecb70967dafb528fa0585342b6cff7e59deb445c42c8b2f7a"
+  }
+}

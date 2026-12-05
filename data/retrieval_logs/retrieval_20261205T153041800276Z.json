@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T15:30:41.800276+00:00",
+  "query": "What is the fund manager's favorite stock?",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "axis-large-cap-leaflet-p002-s001-c001",
+      "score": 0.593642,
+      "source_id": "axis-large-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+      "scheme_key": "large_cap",
+      "section_heading": "Portfolio Update",
+      "page_number": 2
+    },
+    {
+      "rank": 2,
+      "chunk_id": "axis-large-cap-kim-p005-s004-c003",
+      "score": 0.587101,
+      "source_id": "axis-large-cap-kim",
+      "source_url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Large_Cap_Fund_7b1dc546ca.pdf",
+      "scheme_key": "large_cap",
+      "section_heading": "control of the fund manager & the AMC and hence may require such deviations.",
+      "page_number": 5
+    },
+    {
+      "rank": 3,
+      "chunk_id": "axis-elss-leaflet-p002-s001-c002",
+      "score": 0.574758,
+      "source_id": "axis-elss-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_ELSS_Tax_Saver_Fund_Nov_2026_DP_Leaflet_0adc614a68.pdf",
+      "scheme_key": "elss",
+      "section_heading": "Portfolio Update",
+      "page_number": 2
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-flexi-cap-leaflet-p002-s001-c002",
+      "score": 0.566394,
+      "source_id": "axis-flexi-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Flexi_Cap_Fund_Nov_2026_DP_Leaflet_bc887c1f5d.pdf",
+      "scheme_key": "flexi_cap",
+      "section_heading": "Portfolio Update",
+      "page_number": 2
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-mid-cap-leaflet-p002-s001-c000",
+      "score": 0.547961,
+      "source_id": "axis-mid-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Midcap_Fund_Nov_2026_DP_Leaflet_946bf93500.pdf",
+      "scheme_key": "midcap",
+      "section_heading": "Portfolio Update",
+      "page_number": 2
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-large-cap-leaflet-p002-s001-c000",
+      "score": 0.543257,
+      "source_id": "axis-large-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+      "scheme_key": "large_cap",
+      "section_heading": "Portfolio Update",
+      "page_number": 2
+    }
+  ]
+}

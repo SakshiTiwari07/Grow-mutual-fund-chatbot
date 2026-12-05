@@ -1,0 +1,12 @@
+{
+  "id": "sebi-riskometer",
+  "url": "https://investor.sebi.gov.in/riskometer.html",
+  "final_url": "https://investor.sebi.gov.in/riskometer.html",
+  "title": "Understanding the Riskometer",
+  "publisher": "SEBI Investor Education",
+  "content_type": "text/html; charset=UTF-8",
+  "status_code": 200,
+  "bytes": 15784,
+  "sha256": "019e713627d0c3e1ffc1e7a40e9fafcf40d688453d5921f36343eb100fba104b",
+  "fetched_at_utc": "2026-12-05T14:43:24.834625+00:00"
+}

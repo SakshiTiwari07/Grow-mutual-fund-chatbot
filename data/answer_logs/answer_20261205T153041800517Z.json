@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T15:30:41.800511+00:00",
+  "query": "What is the fund manager's favorite stock?",
+  "response_type": "factual",
+  "answer": "Portfolio Update expectations and geopolitical concerns, the fund has increased allocation to lenders, pharma, Healthcare, FMCG & Consumer. The fund has an overweight in lenders, capital goods, consumer capex (Aviation, telecom), Autos & healthcare. The fund has reduced expensive high-growth stocks and added to reasonable value underweight segments.",
+  "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+  "source_title": "Axis Large Cap Fund – Direct Plan Leaflet, November 2026",
+  "supporting_chunk_ids": [
+    "axis-large-cap-leaflet-p002-s001-c001",
+    "axis-large-cap-kim-p005-s004-c003",
+    "axis-elss-leaflet-p002-s001-c002"
+  ],
+  "generation_mode": "extractive",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

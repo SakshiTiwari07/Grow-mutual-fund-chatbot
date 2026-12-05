@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-05T15:29:56.448380+00:00",
+  "query": "Which Axis Mutual Fund scheme is best for me?",
+  "query_type": "advice",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "refused_advice",
+  "results": []
+}

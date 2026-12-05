@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T15:51:07.520913+00:00",
+  "query": "How do I download my Axis Mutual Fund account statement?",
+  "response_type": "factual",
+  "answer": "Axis Mutual Fund lists five ways to get an account statement: the website with or without login, the Axis MF Easy App, Easy Call on 1800221322, SMS “SOA” to 9212010033 from your registered mobile number, or an email request to accountstatement@axismf.com.",
+  "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+  "source_title": "5 Ways to Get Your Mutual Fund Account Statement Instantly",
+  "supporting_chunk_ids": [
+    "fact-general-account-statement",
+    "fact-general-capital-gains",
+    "axis-account-statement-p000-s001-c000"
+  ],
+  "generation_mode": "extractive",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

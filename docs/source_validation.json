@@ -1,0 +1,476 @@
+{
+  "generated_at_utc": "2026-12-05T15:01:44.707916+00:00",
+  "reviewed_on": "2026-12-05",
+  "allowed_domains": [
+    "www.axismf.com",
+    "www.sebi.gov.in",
+    "investor.sebi.gov.in",
+    "www.amfiindia.com"
+  ],
+  "require_https": true,
+  "crawled_internal_links": false,
+  "source_count": 21,
+  "fact_count": 57,
+  "schemes": {
+    "large_cap": "Axis Large Cap Fund",
+    "flexi_cap": "Axis Flexi Cap Fund",
+    "elss": "Axis ELSS Tax Saver Fund",
+    "midcap": "Axis Mid Cap Fund"
+  },
+  "source_types": {
+    "fund_leaflet": 4,
+    "industry_faq": 1,
+    "investor_education": 4,
+    "kim": 4,
+    "regulator_faq": 1,
+    "scheme_page": 4,
+    "service_article": 1,
+    "service_guide": 1,
+    "service_page": 1
+  },
+  "domains": {
+    "investor.sebi.gov.in": 2,
+    "www.amfiindia.com": 2,
+    "www.axismf.com": 15,
+    "www.sebi.gov.in": 2
+  },
+  "scheme_coverage": {
+    "elss": 3,
+    "flexi_cap": 3,
+    "general": 9,
+    "large_cap": 3,
+    "midcap": 3
+  },
+  "sources": [
+    {
+      "source_id": "axis-large-cap-page",
+      "url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "domain": "www.axismf.com",
+      "host_path": "/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "scheme_page",
+      "schemes": [
+        "large_cap"
+      ],
+      "topics": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "lock_in",
+        "riskometer",
+        "benchmark",
+        "fund_manager",
+        "aum",
+        "nav",
+        "objective",
+        "category"
+      ],
+      "as_of": "2026-12-03",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-flexi-cap-page",
+      "url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "domain": "www.axismf.com",
+      "host_path": "/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "scheme_page",
+      "schemes": [
+        "flexi_cap"
+      ],
+      "topics": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "lock_in",
+        "riskometer",
+        "benchmark",
+        "fund_manager",
+        "aum",
+        "nav",
+        "objective",
+        "category"
+      ],
+      "as_of": "2026-12-03",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-elss-page",
+      "url": "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+      "domain": "www.axismf.com",
+      "host_path": "/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "scheme_page",
+      "schemes": [
+        "elss"
+      ],
+      "topics": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "lock_in",
+        "riskometer",
+        "benchmark",
+        "fund_manager",
+        "aum",
+        "nav",
+        "objective",
+        "category",
+        "elss_tax"
+      ],
+      "as_of": "2026-12-03",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-mid-cap-page",
+      "url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "domain": "www.axismf.com",
+      "host_path": "/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "scheme_page",
+      "schemes": [
+        "midcap"
+      ],
+      "topics": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "lock_in",
+        "riskometer",
+        "benchmark",
+        "fund_manager",
+        "aum",
+        "nav",
+        "objective",
+        "category"
+      ],
+      "as_of": "2026-12-03",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-large-cap-leaflet",
+      "url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "fund_leaflet",
+      "schemes": [
+        "large_cap"
+      ],
+      "topics": [
+        "overview",
+        "portfolio",
+        "fund_manager",
+        "minimum_investment",
+        "exit_load",
+        "aum"
+      ],
+      "as_of": "2026-10-31",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-flexi-cap-leaflet",
+      "url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Flexi_Cap_Fund_Nov_2026_DP_Leaflet_bc887c1f5d.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/1423/1484/1919/1920/Axis_Flexi_Cap_Fund_Nov_2026_DP_Leaflet_bc887c1f5d.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "fund_leaflet",
+      "schemes": [
+        "flexi_cap"
+      ],
+      "topics": [
+        "overview",
+        "portfolio",
+        "fund_manager",
+        "minimum_investment",
+        "exit_load",
+        "aum"
+      ],
+      "as_of": "2026-10-31",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-elss-leaflet",
+      "url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_ELSS_Tax_Saver_Fund_Nov_2026_DP_Leaflet_0adc614a68.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/1423/1484/1919/1920/Axis_ELSS_Tax_Saver_Fund_Nov_2026_DP_Leaflet_0adc614a68.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "fund_leaflet",
+      "schemes": [
+        "elss"
+      ],
+      "topics": [
+        "overview",
+        "portfolio",
+        "fund_manager",
+        "minimum_investment",
+        "exit_load",
+        "lock_in",
+        "elss_tax"
+      ],
+      "as_of": "2026-10-31",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-mid-cap-leaflet",
+      "url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Midcap_Fund_Nov_2026_DP_Leaflet_946bf93500.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/1423/1484/1919/1920/Axis_Midcap_Fund_Nov_2026_DP_Leaflet_946bf93500.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "fund_leaflet",
+      "schemes": [
+        "midcap"
+      ],
+      "topics": [
+        "overview",
+        "portfolio",
+        "fund_manager",
+        "minimum_investment",
+        "exit_load",
+        "aum"
+      ],
+      "as_of": "2026-10-31",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-large-cap-kim",
+      "url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Large_Cap_Fund_7b1dc546ca.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/464/2258/4302/KIM_Axis_Large_Cap_Fund_7b1dc546ca.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "kim",
+      "schemes": [
+        "large_cap"
+      ],
+      "topics": [
+        "objective",
+        "riskometer",
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "fund_manager",
+        "scheme_documents"
+      ],
+      "as_of": "2026-11-27",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-flexi-cap-kim",
+      "url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Flexicap_Fund_594244e1c2.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/464/2258/4302/KIM_Axis_Flexicap_Fund_594244e1c2.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "kim",
+      "schemes": [
+        "flexi_cap"
+      ],
+      "topics": [
+        "objective",
+        "riskometer",
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "fund_manager",
+        "scheme_documents"
+      ],
+      "as_of": "2026-11-27",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-elss-kim",
+      "url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_ELSS_Tax_Saver_Fund_d05781ec1d.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/464/2258/4302/KIM_Axis_ELSS_Tax_Saver_Fund_d05781ec1d.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "kim",
+      "schemes": [
+        "elss"
+      ],
+      "topics": [
+        "objective",
+        "riskometer",
+        "expense_ratio",
+        "exit_load",
+        "lock_in",
+        "minimum_investment",
+        "fund_manager",
+        "scheme_documents",
+        "elss_tax"
+      ],
+      "as_of": "2026-11-27",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-mid-cap-kim",
+      "url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Midcap_Fund_fc81937456.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/464/2258/4302/KIM_Axis_Midcap_Fund_fc81937456.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "kim",
+      "schemes": [
+        "midcap"
+      ],
+      "topics": [
+        "objective",
+        "riskometer",
+        "expense_ratio",
+        "exit_load",
+        "minimum_investment",
+        "fund_manager",
+        "scheme_documents"
+      ],
+      "as_of": "2026-11-27",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-account-statement",
+      "url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "domain": "www.axismf.com",
+      "host_path": "/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "service_article",
+      "schemes": [],
+      "topics": [
+        "account_statement",
+        "service_channels"
+      ],
+      "as_of": "2020-09-25",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-digital-guide",
+      "url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",
+      "domain": "www.axismf.com",
+      "host_path": "/1/5/2104/AxisMFDigitalGuide2023.pdf",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "service_guide",
+      "schemes": [],
+      "topics": [
+        "capital_gains",
+        "account_statement",
+        "service_channels"
+      ],
+      "as_of": "2023-01-01",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "axis-ter-information",
+      "url": "https://www.axismf.com/servicecenter/statementsandtaxandschemeinformation/terinformation",
+      "domain": "www.axismf.com",
+      "host_path": "/servicecenter/statementsandtaxandschemeinformation/terinformation",
+      "publisher": "Axis Mutual Fund",
+      "source_type": "service_page",
+      "schemes": [],
+      "topics": [
+        "expense_ratio",
+        "ter_check"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "sebi-riskometer",
+      "url": "https://investor.sebi.gov.in/riskometer.html",
+      "domain": "investor.sebi.gov.in",
+      "host_path": "/riskometer.html",
+      "publisher": "SEBI Investor Education",
+      "source_type": "investor_education",
+      "schemes": [],
+      "topics": [
+        "riskometer",
+        "investor_education"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "sebi-mf-faq",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+      "domain": "www.sebi.gov.in",
+      "host_path": "/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+      "publisher": "Securities and Exchange Board of India",
+      "source_type": "regulator_faq",
+      "schemes": [],
+      "topics": [
+        "mutual_fund_basics",
+        "account_statement",
+        "kyc",
+        "service_channels",
+        "investor_education"
+      ],
+      "as_of": "2024-09-25",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "sebi-investing-mf",
+      "url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",
+      "domain": "investor.sebi.gov.in",
+      "host_path": "/ssis/investing-through-mutual-funds-01.html",
+      "publisher": "SEBI Investor Education",
+      "source_type": "investor_education",
+      "schemes": [],
+      "topics": [
+        "mutual_fund_basics",
+        "expense_ratio",
+        "exit_load",
+        "nav",
+        "investor_education"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "sebi-investor-education-mf",
+      "url": "https://www.sebi.gov.in/sebi_data/docfiles/20616_t.html",
+      "domain": "www.sebi.gov.in",
+      "host_path": "/sebi_data/docfiles/20616_t.html",
+      "publisher": "Securities and Exchange Board of India",
+      "source_type": "investor_education",
+      "schemes": [],
+      "topics": [
+        "mutual_fund_basics",
+        "kyc",
+        "investor_education"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "amfi-investor-faqs",
+      "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=InvestorService",
+      "domain": "www.amfiindia.com",
+      "host_path": "/investor/become-mf-distributor",
+      "publisher": "Association of Mutual Funds in India",
+      "source_type": "industry_faq",
+      "schemes": [],
+      "topics": [
+        "account_statement",
+        "kyc",
+        "folio",
+        "nav",
+        "mutual_fund_basics",
+        "service_channels"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "source_id": "amfi-understanding-mf",
+      "url": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf",
+      "domain": "www.amfiindia.com",
+      "host_path": "/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf",
+      "publisher": "Association of Mutual Funds in India",
+      "source_type": "investor_education",
+      "schemes": [],
+      "topics": [
+        "mutual_fund_basics",
+        "expense_ratio",
+        "riskometer",
+        "nav",
+        "investor_education"
+      ],
+      "as_of": "2026-12-05",
+      "last_verified": "2026-12-05"
+    }
+  ]
+}

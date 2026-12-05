@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-05T15:51:30.131548+00:00",
+  "query": "What is the fund manager's favorite stock?",
+  "query_type": "out_of_scope",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "out_of_scope",
+  "results": []
+}
