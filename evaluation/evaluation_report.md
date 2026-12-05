@@ -1,10 +1,10 @@
 # Axis MF Assistant — Evaluation Report
 
-- Generated: 2026-12-05T15:51:30.331867+00:00
+- Generated: 2026-12-05T17:27:01.491690+00:00
 - Questions: 15
 - Passed: 15 / 15 (100.0%)
 - LLM configured: True (provider: groq, model: qwen/qwen3.8-27b)
-- Generation mode observed: extractive, guardrail, llm
+- Generation mode observed: guardrail, llm
 - Embedding model: `sentence-transformers/all-MiniLM-L6-v2`
 - Chroma collection: `axis_mf_faq` (678 vectors)
 

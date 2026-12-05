@@ -251,9 +251,17 @@ Supported providers and key variables:
 | Anthropic | `ANTHROPIC_API_KEY` | `provider: anthropic` |
 | Mistral | `MISTRAL_API_KEY` | `provider: mistral` |
 
-Set the key in `.env` and optionally override `LLM_PROVIDER` / `LLM_MODEL`.
+Copy `.env.example` to `.env` and set the key. The model is resolved in this order: `LLM_MODEL` → `<PROVIDER>_MODEL` (e.g. `GROQ_MODEL`) → `llm.model` in `config/config.yaml`. `LLM_PROVIDER` overrides `llm.provider`.
 
-**No key configured?** The assistant automatically uses a deterministic **extractive fallback** that composes the answer from retrieved verified facts and official text. This keeps the prototype runnable and is the mode exercised by the evaluation in this repository. The LLM adapters are implemented; live-key generation must be verified with your provider account and the exact model ID enabled for it.
+```bash
+LLM_PROVIDER=groq
+GROQ_MODEL=qwen/qwen3.8-27b   # verified available on Groq (2026-12-05)
+GROQ_API_KEY=...
+```
+
+`GET /health` reports the active `llm_provider`, `llm_model` and `llm_configured`. Any `<think>…</think>` reasoning emitted by Qwen3-style models is stripped before the answer is validated.
+
+**No key configured (or provider error)?** The assistant falls back to a deterministic **extractive** answer composed from retrieved verified facts and official text, so the prototype stays runnable.
 
 ---
 
@@ -352,8 +360,8 @@ See [`docs/disclaimer_snippet.txt`](docs/disclaimer_snippet.txt) for the exact d
 
 ## 10. Known limitations
 
-1. **No provider key is configured in this environment.** Evaluation therefore exercises the deterministic extractive fallback, not live LLM generation. The adapters for all five providers are implemented but should be validated with real keys.
-2. **Model identifier must be verified.** `qwen/qwen3.8-27b` is the configured default; confirm it is enabled on your Groq account (or set `LLM_MODEL`) before relying on live generation.
+1. **Only Groq is validated live.** Evaluation runs with Groq `qwen/qwen3.8-27b` (model ID verified against the Groq `/models` endpoint on 2026-12-05). Gemini, OpenAI, Anthropic and Mistral adapters are implemented but untested with real keys.
+2. **LLM errors fall back silently.** If the provider errors or times out, the answer is produced by the extractive fallback; `generation_mode` in the answer logs shows which path was used.
 3. **Facts are point-in-time.** Expense ratios, NAV and AUM change. Every answer shows a source date; re-run ingestion to refresh. Scheme pages are preferred over KIMs for current expense ratios, while KIMs remain statutory evidence in the corpus.
 4. **Scope is intentionally narrow.** Only four Axis schemes, Direct Plan – Growth. Regular plans, other AMCs and other schemes are refused or abstained.
 5. **Source structure can change.** Axis/SEBI/AMFI pages and PDFs may be redesigned or blocked. Raw snapshots and `loading_report.json` make failures visible; re-run ingestion to refresh.
@@ -370,7 +378,7 @@ See [`docs/disclaimer_snippet.txt`](docs/disclaimer_snippet.txt) for the exact d
 | API returns `503 Index is not ready` | Build the index first; check `/health` |
 | Frontend cannot reach API | Confirm API is on `127.0.0.1:8000` and `frontend/.env.local` matches |
 | CORS error | Add your UI origin to `api.cors_origins` in `config/config.yaml` |
-| LLM key ignored | Check `.env`, `LLM_PROVIDER`, `LLM_MODEL`, and `/health` → `llm_configured` |
+| LLM key ignored | Check `.env`, `LLM_PROVIDER`, `GROQ_MODEL`/`LLM_MODEL`, and `/health` → `llm_configured` |
 | Evaluation retrieval misses | Lower `retrieval.min_score` or inspect `evaluation/retrieval_trace.json` |
 
 ---

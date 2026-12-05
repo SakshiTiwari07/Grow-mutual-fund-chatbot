@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import logging
 import re
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -42,6 +44,26 @@ def _limit_sentences(text: str, max_sentences: int = 3) -> str:
     if not sents:
         return text.strip()
     return " ".join(sents[:max_sentences]).strip()
+
+
+logger = logging.getLogger(__name__)
+
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+
+
+def _post_with_retry(url: str, *, timeout: int, retries: int = 3, **kwargs: Any) -> requests.Response:
+    """POST with bounded retry on rate limits / transient server errors (honours Retry-After)."""
+    for attempt in range(retries + 1):
+        resp = requests.post(url, timeout=timeout, **kwargs)
+        if resp.status_code not in RETRYABLE_STATUS or attempt == retries:
+            resp.raise_for_status()
+            return resp
+        try:
+            delay = float(resp.headers.get("retry-after", ""))
+        except ValueError:
+            delay = 2.0 * (attempt + 1)
+        time.sleep(min(max(delay, 0.5), 15.0))
+    raise RuntimeError("unreachable")
 
 
 def _safe_json_log(path: Path, payload: dict[str, Any]) -> None:
@@ -100,8 +122,7 @@ class LLMClient:
                     {"role": "user", "content": user_prompt},
                 ],
             }
-            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
-            resp.raise_for_status()
+            resp = _post_with_retry(url, headers=headers, json=payload, timeout=timeout)
             data = resp.json()
             return (
                 data.get("choices", [{}])[0]
@@ -125,8 +146,7 @@ class LLMClient:
                 "system": system_prompt,
                 "messages": [{"role": "user", "content": user_prompt}],
             }
-            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
-            resp.raise_for_status()
+            resp = _post_with_retry(url, headers=headers, json=payload, timeout=timeout)
             data = resp.json()
             parts = data.get("content", [])
             return "\n".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
@@ -138,8 +158,7 @@ class LLMClient:
                 "contents": [{"parts": [{"text": system_prompt + "\n\n" + user_prompt}]}],
                 "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
             }
-            resp = requests.post(url, json=payload, timeout=timeout)
-            resp.raise_for_status()
+            resp = _post_with_retry(url, json=payload, timeout=timeout)
             data = resp.json()
             candidates = data.get("candidates", [])
             if not candidates:
@@ -350,7 +369,10 @@ class Assistant:
             f"Approved source context:\n{context}\n\n"
             "Return only the answer text (max 3 sentences). No markdown links, no extra citations."
         )
-        return self.llm.generate(system_prompt, user_prompt)
+        text = self.llm.generate(system_prompt, user_prompt)
+        # Reasoning models (e.g. Qwen3) may emit <think>...</think>; never surface it.
+        text = re.sub(r"(?is)<think>.*?(</think>|$)", "", text or "").strip()
+        return text
 
     def _is_unsupported_scheme_query(self, query: str) -> bool:
         lower = query.lower()
@@ -425,8 +447,11 @@ class Assistant:
                     generation_mode = "llm"
                 elif llm_text.strip().upper() == "ABSTAIN":
                     return self._abstain(query, relevant, reason="llm_abstain")
-            except Exception:
-                # fallback to extractive if configured
+            except Exception as exc:
+                # Fall back to extractive. Log only the error type/status, never the query or key.
+                status = getattr(getattr(exc, "response", None), "status_code", None)
+                logger.warning("LLM generation failed (%s%s); using extractive fallback",
+                               type(exc).__name__, f" {status}" if status else "")
                 answer_text = ""
 
         if not answer_text:

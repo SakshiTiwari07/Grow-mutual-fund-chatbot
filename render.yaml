@@ -15,5 +15,7 @@ services:
         sync: false
       - key: LLM_PROVIDER
         value: groq
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
       - key: CORS_ORIGINS
         value: https://frontend-sakshi-55d2.vercel.app

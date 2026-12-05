@@ -50,6 +50,7 @@ cd frontend && npm run dev
 
 ## Optional (not blocking prototype)
 
-- Set `GROQ_API_KEY` (or other provider) in `.env` to exercise LLM generation instead of extractive fallback.
+- LLM generation is live: Groq `qwen/qwen3.8-27b` (model ID verified 2026-12-05), configured via `LLM_PROVIDER`, `GROQ_MODEL`, `GROQ_API_KEY` in `.env` (template: `.env.example`). Evaluation: 15/15 pass, all factual answers in `llm` mode.
+- On Render, set `GROQ_API_KEY` (secret); `LLM_PROVIDER` and `GROQ_MODEL` are set in `render.yaml`.
 - Host backend/UI on a cloud provider and submit the public URL instead of a demo video.
 - **Suggested hosting:** UI → Vercel project [**frontend**](https://vercel.com/sakshi-55d2/frontend) (production domain on [Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains), often `https://frontend-sakshi-55d2.vercel.app`); API → Render (`render.yaml`). See [`docs/DEPLOY_VERCEL.md`](../docs/DEPLOY_VERCEL.md).

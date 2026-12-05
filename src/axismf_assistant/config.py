@@ -261,7 +261,12 @@ class Settings:
         )
 
         provider_name = os.getenv("LLM_PROVIDER", str(llm_raw["provider"])).strip().lower()
-        model_name = os.getenv("LLM_MODEL", str(llm_raw["model"])).strip()
+        # Model precedence: LLM_MODEL > <PROVIDER>_MODEL (e.g. GROQ_MODEL) > config.yaml.
+        model_name = (
+            os.getenv("LLM_MODEL", "").strip()
+            or os.getenv(f"{provider_name.upper()}_MODEL", "").strip()
+            or str(llm_raw["model"]).strip()
+        )
         if provider_name not in providers:
             raise ConfigurationError(f"LLM provider '{provider_name}' is not configured.")
         llm = LLMConfig(
