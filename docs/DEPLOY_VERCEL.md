@@ -59,6 +59,24 @@ Copy that base URL into Vercel as `NEXT_PUBLIC_API_BASE_URL`, then **redeploy** 
 
 ---
 
+## “Failed to fetch” / `http://127.0.0.1:8000`
+
+The live UI **cannot** call your laptop. That message means **`NEXT_PUBLIC_API_BASE_URL` was missing when Vercel built the site**, so the app fell back to localhost.
+
+**Fix:**
+
+1. Deploy the API on **Render** (Blueprint + `render.yaml`). Copy the service URL, e.g. `https://grow-axis-mf-api.onrender.com`.
+2. Vercel → **frontend** → **Settings → Environment Variables**  
+   - Name: `NEXT_PUBLIC_API_BASE_URL`  
+   - Value: `https://grow-axis-mf-api.onrender.com` (your real URL, **no** trailing slash)  
+   - Enable for **Production** and **Preview**.
+3. **Deployments** → **Redeploy** (required — Next.js bakes this in at build time).
+4. Test: `https://<render-url>/health` in the browser, then ask a question on the Vercel site.
+
+The frontend proxies API calls through `/api-backend` on the same domain when this variable is set, so CORS is simpler.
+
+---
+
 ## Step 3 — Verify
 
 | Check | URL |

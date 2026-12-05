@@ -2,9 +2,17 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ??
-  "http://127.0.0.1:8000";
+const REMOTE_API = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
+/** Same-origin proxy on Vercel when `NEXT_PUBLIC_API_BASE_URL` is set at build time. */
+const API_BASE = REMOTE_API ? "/api-backend" : "http://127.0.0.1:8000";
+
+function productionApiMisconfigured(): boolean {
+  if (REMOTE_API || typeof window === "undefined") {
+    return false;
+  }
+  const host = window.location.hostname;
+  return host !== "localhost" && host !== "127.0.0.1";
+}
 
 const DISCLAIMER = "Facts-only. No investment advice.";
 
@@ -299,19 +307,26 @@ export default function Home() {
         { id: createId(), role: "assistant", text: payload.answer, response: payload },
       ]);
     } catch (error) {
-      const message =
-        error instanceof DOMException && error.name === "AbortError"
-          ? "The request timed out. Please try again."
-          : error instanceof Error && error.message
-            ? error.message
-            : `Could not reach the assistant API at ${API_BASE}. Make sure the FastAPI server is running.`;
+      let message: string;
+      if (productionApiMisconfigured()) {
+        message =
+          "This site is not connected to a backend yet. In Vercel (frontend project), add Environment Variable " +
+          "NEXT_PUBLIC_API_BASE_URL = your public API URL (e.g. https://your-app.onrender.com), then Redeploy. " +
+          "Deploy the API from render.yaml on Render if you have not already.";
+      } else if (error instanceof DOMException && error.name === "AbortError") {
+        message = "The request timed out. Please try again.";
+      } else if (error instanceof Error && error.message) {
+        message = error.message;
+      } else {
+        message = `Could not reach the assistant API at ${API_BASE}. Make sure the FastAPI server is running.`;
+      }
       setMessages((current) => [
         ...current,
         {
           id: createId(),
           role: "assistant",
           text:
-            message.startsWith("Could not reach")
+            productionApiMisconfigured() || message.startsWith("Could not reach")
               ? message
               : `${message} If this persists, check that the backend is running at ${API_BASE}.`,
           isError: true,
