@@ -2,6 +2,19 @@
 
 Your live URL **https://growwchatbot.vercel.app** may still show an **old HDFC app** if the Vercel project is linked to a different repo or branch. Point it at this repo and redeploy.
 
+## Build log shows commit `7bb4141`?
+
+That is an **old** commit (before `main.py` / Vercel config). GitHub `main` should be **`63236b3` or newer**.
+
+1. Vercel → **Deployments** → do **not** “Redeploy” an old failed deployment.
+2. Open **Settings → Git** → confirm repo `Grow-mutual-fund-chatbot` and branch **`main`**.
+3. Push any new commit to `main`, or use **Deployments → Create Deployment** → branch **`main`** → latest commit.
+4. In the new build log, confirm: `Commit: 63236b3` (or later).
+
+Also set **Settings → General → Framework Preset** to **Next.js** (not FastAPI), and **Root Directory** to **`frontend`**.
+
+---
+
 ## Why the build fails on Vercel (repo root)
 
 This repository’s **API is not a good fit for Vercel serverless**:
