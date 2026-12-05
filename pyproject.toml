@@ -5,5 +5,6 @@ description = "Axis MF Assistant — facts-only RAG chatbot API"
 requires-python = ">=3.10,<3.13"
 readme = "README.md"
 
-[tool.vercel]
-entrypoint = "main:app"
+# FastAPI on Vercel (optional, not recommended): add
+# [tool.vercel]
+# entrypoint = "main:app"

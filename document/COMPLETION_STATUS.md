@@ -52,3 +52,4 @@ cd frontend && npm run dev
 
 - Set `GROQ_API_KEY` (or other provider) in `.env` to exercise LLM generation instead of extractive fallback.
 - Host backend/UI on a cloud provider and submit the public URL instead of a demo video.
+- **Suggested hosting:** UI → [Vercel](https://growwchatbot.vercel.app) (`frontend/` root); API → Render (`render.yaml`). See [`docs/DEPLOY_VERCEL.md`](../docs/DEPLOY_VERCEL.md).

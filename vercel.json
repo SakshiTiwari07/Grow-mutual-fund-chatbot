@@ -1,14 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "build": {
-    "env": {
-      "PYTHONPATH": "src"
-    }
-  },
-  "functions": {
-    "main.py": {
-      "maxDuration": 60,
-      "memory": 3008
-    }
-  }
+  "installCommand": "cd frontend && npm install",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/.next",
+  "framework": "nextjs"
 }
