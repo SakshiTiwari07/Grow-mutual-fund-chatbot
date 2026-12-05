@@ -16,4 +16,4 @@ services:
       - key: LLM_PROVIDER
         value: groq
       - key: CORS_ORIGINS
-        value: https://growwchatbot.vercel.app
+        value: https://frontend-sakshi-55d2.vercel.app

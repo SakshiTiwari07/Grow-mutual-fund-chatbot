@@ -1,6 +1,8 @@
 # Deploy `growwchatbot` on Vercel (+ API on Render)
 
-Your live URL **https://growwchatbot.vercel.app** may still show an **old HDFC app** if the Vercel project is linked to a different repo or branch. Point it at this repo and redeploy.
+**Production UI:** Vercel project [**frontend**](https://vercel.com/sakshi-55d2/frontend) → [Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains). Copy the **Production** URL (commonly `https://frontend-sakshi-55d2.vercel.app`).
+
+The older **growwchatbot** project may still show an unrelated HDFC app; use **frontend** for Axis MF Assistant.
 
 ## Build log shows commit `7bb4141`?
 
@@ -50,7 +52,7 @@ After a successful deploy, the site title should be **Axis MF Assistant** (not �
 1. [render.com](https://render.com) → **New** → **Blueprint** → connect the same GitHub repo.
 2. Render reads [`render.yaml`](../render.yaml) at the repo root.
 3. In the Render dashboard, set **`GROQ_API_KEY`** on the web service.
-4. Update **`CORS_ORIGINS`** on Render to include your Vercel URL, e.g. `https://growwchatbot.vercel.app`.
+4. Update **`CORS_ORIGINS`** on Render to your frontend production domain from [Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains).
 5. Wait until **https://&lt;your-service&gt;.onrender.com/health** returns JSON with `"status":"ok"`.
 
 Copy that base URL into Vercel as `NEXT_PUBLIC_API_BASE_URL`, then **redeploy** the frontend.
@@ -62,7 +64,7 @@ Copy that base URL into Vercel as `NEXT_PUBLIC_API_BASE_URL`, then **redeploy** 
 | Check | URL |
 |--------|-----|
 | API health | `https://<render-host>/health` |
-| UI | `https://growwchatbot.vercel.app` |
+| UI | Production URL from [frontend → Domains](https://vercel.com/sakshi-55d2/frontend/settings/domains) |
 | Chat works | Ask a suggested Axis question in the UI |
 
 ---
@@ -84,5 +86,5 @@ For coursework/demo, **Render + Vercel** is the reliable split.
 | Where | Variable | Example |
 |--------|-----------|---------|
 | Render | `GROQ_API_KEY` | from Groq dashboard |
-| Render | `CORS_ORIGINS` | `https://growwchatbot.vercel.app` |
+| Render | `CORS_ORIGINS` | Your frontend production URL (Domains tab) |
 | Vercel | `NEXT_PUBLIC_API_BASE_URL` | `https://grow-axis-mf-api.onrender.com` |
