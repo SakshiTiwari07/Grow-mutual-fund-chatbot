@@ -3,14 +3,30 @@ services:
   - type: web
     name: grow-axis-mf-api
     runtime: python
+    # starter = 512 MB RAM. Peak use measured ~460 MB with CPU-only torch; if Render
+    # reports "Ran out of memory", switch this service to the "standard" plan.
     plan: starter
     region: singapore
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn axismf_assistant.api:app --host 0.0.0.0 --port $PORT --app-dir src
+    # 1) CPU-only torch (the default Linux wheel bundles CUDA: GBs larger, more RAM)
+    # 2) app requirements
+    # 3) pre-download the embedding model into the project dir so startup is offline/fast
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install torch --index-url https://download.pytorch.org/whl/cpu &&
+      pip install -r requirements.txt &&
+      python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+    startCommand: uvicorn axismf_assistant.api:app --host 0.0.0.0 --port $PORT --app-dir src --workers 1
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: "3.10.13"
+      # Keep the Hugging Face model cache inside the project so the build-time download is kept at runtime
+      - key: HF_HOME
+        value: /opt/render/project/src/.cache/huggingface
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
       - key: GROQ_API_KEY
         sync: false
       - key: LLM_PROVIDER
