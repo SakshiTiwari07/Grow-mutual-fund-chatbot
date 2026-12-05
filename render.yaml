@@ -3,9 +3,9 @@ services:
   - type: web
     name: grow-axis-mf-api
     runtime: python
-    # starter = 512 MB RAM. Peak use measured ~460 MB with CPU-only torch; if Render
-    # reports "Ran out of memory", switch this service to the "standard" plan.
-    plan: starter
+    # Free plan: 512 MB RAM, sleeps after ~15 min idle (first request then takes ~1 min).
+    # Peak use measured ~460 MB with CPU-only torch, so it fits but with little headroom.
+    plan: free
     region: singapore
     # 1) CPU-only torch (the default Linux wheel bundles CUDA: GBs larger, more RAM)
     # 2) app requirements
