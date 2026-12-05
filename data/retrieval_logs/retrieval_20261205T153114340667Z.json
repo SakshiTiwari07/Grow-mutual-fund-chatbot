@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:31:14.340667+00:00",
-  "query": "What is the minimum SIP amount for Axis Flexi Cap Fund?",
+  "query_hash": "71c6d8077bfb674e14afa7eef51ba8870ed1781c401599f202cf3ff97c6cbf13",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,

@@ -18,6 +18,7 @@ from .config import SCHEME_LABELS, Settings, load_source_registry
 from .models import AssistantResponse, Citation, QueryAnalysis, ResponseMeta, RetrievedChunk
 from .query_classifier import classify_query, detect_schemes
 from .retriever import Retriever
+from .text_utils import query_hash
 
 
 EDUCATIONAL_SOURCE = {
@@ -213,14 +214,15 @@ class Assistant:
                 model=self.settings.llm.model,
                 retrieved_count=retrieved_count,
                 top_score=top_score,
-                query_hash=str(abs(hash(query))),
+                query_hash=query_hash(query),
                 scheme=scheme,
                 topic=topic,
             ),
         )
-        self._log_answer({
+        log_payload: dict[str, Any] = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-            "query": query,
+            # Privacy: store only a stable hash of the question unless raw logging is enabled.
+            "query_hash": query_hash(query),
             "response_type": response_type,
             "answer": answer,
             "source_url": source_url,
@@ -230,7 +232,10 @@ class Assistant:
             "provider": self.settings.llm.provider,
             "model": self.settings.llm.model,
             "last_updated_from_sources": last_updated,
-        })
+        }
+        if self.settings.privacy.log_raw_questions:
+            log_payload["query"] = query
+        self._log_answer(log_payload)
         return resp
 
     def _refusal(self, query: str, reason: str) -> AssistantResponse:

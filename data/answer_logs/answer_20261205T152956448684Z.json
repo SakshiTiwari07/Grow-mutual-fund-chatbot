@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:29:56.448679+00:00",
-  "query": "Which scheme will give higher returns?",
+  "query_hash": "348b149dd0366978135becb9c7cd1449aa63e2736c8e5e757a2a8426483bf397",
   "response_type": "refusal",
   "answer": "I can only provide factual information about the selected Axis Mutual Fund schemes and cannot give investment advice or recommendations. Please ask a factual question such as expense ratio, exit load, minimum SIP, lock-in, riskometer, or benchmark.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

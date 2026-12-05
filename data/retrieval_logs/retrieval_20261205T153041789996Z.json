@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:30:41.789996+00:00",
-  "query": "Which scheme will give higher returns?",
+  "query_hash": "348b149dd0366978135becb9c7cd1449aa63e2736c8e5e757a2a8426483bf397",
   "query_type": "advice",
   "top_k": 6,
   "min_score": 0.24,

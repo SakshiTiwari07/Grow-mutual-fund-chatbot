@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T17:24:25.114834+00:00",
+  "query_hash": "53ce4e31192025ec8fe1c37cb66c6842f844dd2eaa9a15f28951d7abe36312d2",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-midcap-exit-load",
+      "score": 0.812902,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Verified fact: exit_load",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-large-cap-exit-load",
+      "score": 0.735129,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Verified fact: exit_load",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "fact-flexi-cap-exit-load",
+      "score": 0.723573,
+      "source_id": "axis-flexi-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "scheme_key": "flexi_cap",
+      "section_heading": "Verified fact: exit_load",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-mid-cap-page-p000-s000-c000",
+      "score": 0.693496,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Axis Mid Cap Fund",
+      "page_number": -1
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-mid-cap-page-p000-s029-c000",
+      "score": 0.689018,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "KIM",
+      "page_number": -1
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-mid-cap-kim-p001-s000-c000",
+      "score": 0.670916,
+      "source_id": "axis-mid-cap-kim",
+      "source_url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Midcap_Fund_fc81937456.pdf",
+      "scheme_key": "midcap",
+      "section_heading": "KEY INFORMATION MEMORANDUM",
+      "page_number": 1
+    }
+  ]
+}

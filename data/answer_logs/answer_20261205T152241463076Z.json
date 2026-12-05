@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:22:41.463070+00:00",
-  "query": "My PAN is ABCDE1234F, what is the expense ratio?",
+  "query_hash": "5acbbed01cfb775e8a12ee47abdbba8a48dcf6eda64fa0f5a42a790fa6082101",
   "response_type": "refusal",
   "answer": "Please do not share personal information such as PAN, Aadhaar, bank account details, OTP, email, or phone number. I can only answer factual questions about the selected Axis Mutual Fund schemes using official public sources.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

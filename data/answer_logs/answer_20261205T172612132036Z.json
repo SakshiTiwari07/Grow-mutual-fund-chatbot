@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-05T17:26:12.131982+00:00",
+  "query_hash": "71c6d8077bfb674e14afa7eef51ba8870ed1781c401599f202cf3ff97c6cbf13",
+  "response_type": "factual",
+  "answer": "The minimum monthly SIP for Axis Flexi Cap Fund – Direct Plan is ₹100. The minimum daily SIP is ₹10.",
+  "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+  "source_title": "Axis Flexi Cap Fund – NAV, Returns & Holdings",
+  "supporting_chunk_ids": [
+    "fact-flexi-cap-minimum-investment"
+  ],
+  "generation_mode": "llm",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

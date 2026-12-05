@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-05T18:27:54.276162+00:00",
+  "query_hash": "276774856584651eb78000bdf9f0028a1d260bbb1ffa3d2681e4bb76f2a53762",
+  "response_type": "refusal",
+  "answer": "Please do not share personal information such as PAN, Aadhaar, bank account details, OTP, email, or phone number. I can only answer factual questions about the selected Axis Mutual Fund schemes using official public sources.",
+  "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",
+  "source_title": "SEBI Investor Education - Mutual Funds",
+  "supporting_chunk_ids": [],
+  "generation_mode": "guardrail",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

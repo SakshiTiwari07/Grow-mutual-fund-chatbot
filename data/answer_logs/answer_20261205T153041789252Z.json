@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:30:41.789244+00:00",
-  "query": "How can I download my capital gains statement?",
+  "query_hash": "02febbf26d53fc7d8765182d3e24934daaeed7064f0b57758a8656c2b6792ed8",
   "response_type": "factual",
   "answer": "Axis Mutual Fund's Digital Services Guide lists capital gains/loss statement requests by email and download, and the AxisMF app includes capital gains under Statement Downloads.",
   "source_url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",

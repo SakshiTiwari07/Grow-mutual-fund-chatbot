@@ -44,7 +44,7 @@ The benchmark for Axis Flexi Cap Fund is the NIFTY 500 TRI.
 
 ## How can I download my capital gains statement?
 
-You can download your capital gains statement through the AxisMF app under the Statement Downloads section. Alternatively, you may request the statement via email.
+You can download your capital gains statement through the AxisMF app under the Statement Downloads section. Alternatively, you can request the statement by email as listed in the Axis Mutual Fund Digital Services Guide.
 
 - Source: [Axis Mutual Fund Digital Services Guide](https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf)
 - Last updated from sources: 2026-12-05

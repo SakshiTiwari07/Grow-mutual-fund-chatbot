@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:30:41.777296+00:00",
-  "query": "What is the benchmark of Axis Flexi Cap Fund?",
+  "query_hash": "7f813b366aef46bd8d0871292790fa2410640fb685b524acae9b12dfd38f1d4c",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,

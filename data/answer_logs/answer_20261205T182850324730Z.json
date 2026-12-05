@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-05T18:28:50.324714+00:00",
+  "query_hash": "8aef42faa4ea3af96319e1e0c2a1d63d631c37d190eeb28a485af6dbd6f6fb1a",
+  "response_type": "refusal",
+  "answer": "I can only provide factual information about the selected Axis Mutual Fund schemes and cannot give investment advice or recommendations. Please ask a factual question such as expense ratio, exit load, minimum SIP, lock-in, riskometer, or benchmark.",
+  "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",
+  "source_title": "SEBI Investor Education - Mutual Funds",
+  "supporting_chunk_ids": [],
+  "generation_mode": "guardrail",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

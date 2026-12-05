@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:31:14.388225+00:00",
-  "query": "Which Axis Mutual Fund scheme is best for me?",
+  "query_hash": "6494a247b9a90dd9e48fc71dbecd68d973cfc4d7e60d4d4b350f6d3b2e7ab8eb",
   "response_type": "refusal",
   "answer": "I can only provide factual information about the selected Axis Mutual Fund schemes and cannot give investment advice or recommendations. Please ask a factual question such as expense ratio, exit load, minimum SIP, lock-in, riskometer, or benchmark.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

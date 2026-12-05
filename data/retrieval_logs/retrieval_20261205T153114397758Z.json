@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:31:14.397758+00:00",
-  "query": "What is the current riskometer of Axis Large Cap Fund?",
+  "query_hash": "637527064717e5621cfc47ba891e22cbc24001f154c818e4dbb7d7b16522e85e",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,

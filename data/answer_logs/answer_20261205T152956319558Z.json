@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:29:56.319547+00:00",
-  "query": "What is the benchmark of Axis Flexi Cap Fund?",
+  "query_hash": "7f813b366aef46bd8d0871292790fa2410640fb685b524acae9b12dfd38f1d4c",
   "response_type": "factual",
   "answer": "The benchmark for Axis Flexi Cap Fund is the NIFTY 500 TRI.",
   "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",

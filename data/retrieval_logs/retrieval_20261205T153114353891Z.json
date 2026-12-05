@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:31:14.353891+00:00",
-  "query": "What is the exit load of Axis Midcap Fund?",
+  "query_hash": "53ce4e31192025ec8fe1c37cb66c6842f844dd2eaa9a15f28951d7abe36312d2",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,

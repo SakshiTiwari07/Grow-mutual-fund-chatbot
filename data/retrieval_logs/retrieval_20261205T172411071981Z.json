@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T17:24:11.071981+00:00",
+  "query_hash": "02febbf26d53fc7d8765182d3e24934daaeed7064f0b57758a8656c2b6792ed8",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-general-capital-gains",
+      "score": 0.597991,
+      "source_id": "axis-digital-guide",
+      "source_url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",
+      "scheme_key": "general",
+      "section_heading": "Verified fact: capital_gains",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-general-account-statement",
+      "score": 0.440777,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "Verified fact: account_statement",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "axis-mid-cap-page-p000-s014-c000",
+      "score": 0.421007,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Entry Load, Exit Load & Tax",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-large-cap-kim-p010-s009-c003",
+      "score": 0.391721,
+      "source_id": "axis-large-cap-kim",
+      "source_url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Large_Cap_Fund_7b1dc546ca.pdf",
+      "scheme_key": "large_cap",
+      "section_heading": "(i) Load Structure",
+      "page_number": 10
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-account-statement-p000-s000-c000",
+      "score": 0.379467,
+      "source_id": "axis-account-statement",
+      "source_url": "https://www.axismf.com/mutual-fund-knowledge-centre/articles/5-easy-ways-to-get-your-account-statement-instantly",
+      "scheme_key": "general",
+      "section_heading": "5 Ways to Get Axis Mutual Fund Account Statement/Login Instantly | Axis MF",
+      "page_number": -1
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-mid-cap-kim-p010-s009-c003",
+      "score": 0.378858,
+      "source_id": "axis-mid-cap-kim",
+      "source_url": "https://www.axismf.com/1/5/464/2258/4302/KIM_Axis_Midcap_Fund_fc81937456.pdf",
+      "scheme_key": "midcap",
+      "section_heading": "For Investor",
+      "page_number": 10
+    }
+  ]
+}

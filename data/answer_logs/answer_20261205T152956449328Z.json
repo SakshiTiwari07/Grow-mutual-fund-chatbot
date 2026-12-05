@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:29:56.449320+00:00",
-  "query": "What is the expense ratio of Axis Small Cap Fund Direct Plan?",
+  "query_hash": "f14b4b941ed9a45622ff480df58046bbd693dc2254d8046e5acfe4e9637a46a4",
   "response_type": "abstention",
   "answer": "I could not find this information in the current approved knowledge base for the selected Axis Mutual Fund schemes. Please ask a factual question covered by the official sources, or check the cited official page.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

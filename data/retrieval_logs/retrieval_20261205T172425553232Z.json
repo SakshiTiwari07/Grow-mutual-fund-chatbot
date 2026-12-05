@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-05T17:24:25.553232+00:00",
+  "query_hash": "637527064717e5621cfc47ba891e22cbc24001f154c818e4dbb7d7b16522e85e",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "retrieved",
+  "results": [
+    {
+      "rank": 1,
+      "chunk_id": "fact-large-cap-riskometer",
+      "score": 0.767599,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Verified fact: riskometer",
+      "page_number": -1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "fact-midcap-riskometer",
+      "score": 0.750576,
+      "source_id": "axis-mid-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+      "scheme_key": "midcap",
+      "section_heading": "Verified fact: riskometer",
+      "page_number": -1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "fact-flexi-cap-riskometer",
+      "score": 0.749885,
+      "source_id": "axis-flexi-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-flexi-cap-fund/ml-dg/direct",
+      "scheme_key": "flexi_cap",
+      "section_heading": "Verified fact: riskometer",
+      "page_number": -1
+    },
+    {
+      "rank": 4,
+      "chunk_id": "axis-large-cap-page-p000-s000-c000",
+      "score": 0.720518,
+      "source_id": "axis-large-cap-page",
+      "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",
+      "scheme_key": "large_cap",
+      "section_heading": "Axis Large Cap Fund",
+      "page_number": -1
+    },
+    {
+      "rank": 5,
+      "chunk_id": "axis-large-cap-leaflet-p001-s000-c001",
+      "score": 0.709961,
+      "source_id": "axis-large-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Large_Cap_Fund_Nov_2026_DP_Leaflet_088e5be4e9.pdf",
+      "scheme_key": "large_cap",
+      "section_heading": "Balanced Growth Approach:",
+      "page_number": 1
+    },
+    {
+      "rank": 6,
+      "chunk_id": "axis-mid-cap-leaflet-p004-s003-c004",
+      "score": 0.70699,
+      "source_id": "axis-mid-cap-leaflet",
+      "source_url": "https://www.axismf.com/1/5/1423/1484/1919/1920/Axis_Midcap_Fund_Nov_2026_DP_Leaflet_946bf93500.pdf",
+      "scheme_key": "midcap",
+      "section_heading": "Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+      "page_number": 4
+    }
+  ]
+}

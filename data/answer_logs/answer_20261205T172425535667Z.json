@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-05T17:24:25.535601+00:00",
+  "query_hash": "ee00ba2b961894543d48360e80e03312040c18d28f3c921ddab16f0b55cf0aaa",
+  "response_type": "abstention",
+  "answer": "I could not find this information in the current approved knowledge base for the selected Axis Mutual Fund schemes. Please ask a factual question covered by the official sources, or check the cited official page.",
+  "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",
+  "source_title": "SEBI Investor Education - Mutual Funds",
+  "supporting_chunk_ids": [],
+  "generation_mode": "guardrail",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

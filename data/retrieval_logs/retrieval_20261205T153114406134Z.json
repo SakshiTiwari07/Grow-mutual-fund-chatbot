@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:31:14.406134+00:00",
-  "query": "How do I download my Axis Mutual Fund account statement?",
+  "query_hash": "43cc504dbbdd36db29b74c09ed6d2999c8939a0365a460656ebd547d6d5648bb",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,

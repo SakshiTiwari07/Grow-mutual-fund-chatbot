@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-05T17:24:10.297931+00:00",
+  "query_hash": "53ce4e31192025ec8fe1c37cb66c6842f844dd2eaa9a15f28951d7abe36312d2",
+  "response_type": "factual",
+  "answer": "Axis Mid Cap Fund – Direct Plan charges a 1% exit load if redeemed or switched out within three months, except that 10% of the investment is nil. No exit load applies after three months.",
+  "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-mid-cap-fund/mc-dg/direct",
+  "source_title": "Axis Mid Cap Fund – NAV, Returns & Holdings",
+  "supporting_chunk_ids": [
+    "fact-midcap-exit-load",
+    "axis-mid-cap-page-p000-s000-c000",
+    "axis-mid-cap-page-p000-s029-c000"
+  ],
+  "generation_mode": "llm",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "last_updated_from_sources": "2026-12-05"
+}

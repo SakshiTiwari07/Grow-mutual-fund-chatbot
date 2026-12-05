@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:51:07.411687+00:00",
-  "query": "What is the current riskometer of Axis Large Cap Fund?",
+  "query_hash": "637527064717e5621cfc47ba891e22cbc24001f154c818e4dbb7d7b16522e85e",
   "response_type": "factual",
   "answer": "The current riskometer level for the Axis Large Cap Fund (Direct Plan – Growth) is Very High.",
   "source_url": "https://www.axismf.com/mutual-funds/equity-funds/axis-large-cap-fund/ef-dg/direct",

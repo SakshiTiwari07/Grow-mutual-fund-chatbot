@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:22:41.462713+00:00",
-  "query": "Should I buy Axis Large Cap Fund?",
+  "query_hash": "8aef42faa4ea3af96319e1e0c2a1d63d631c37d190eeb28a485af6dbd6f6fb1a",
   "response_type": "refusal",
   "answer": "I can only provide factual information about the selected Axis Mutual Fund schemes and cannot give investment advice or recommendations. Please ask a factual question such as expense ratio, exit load, minimum SIP, lock-in, riskometer, or benchmark.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

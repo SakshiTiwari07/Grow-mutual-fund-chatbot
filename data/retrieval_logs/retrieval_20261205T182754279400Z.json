@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-05T18:27:54.279400+00:00",
+  "query_hash": "c5b197808e06b43d0c1b7c6ad3bc97b425f27db2bf6f51c3a28271a4dc2b2a57",
+  "query_type": "factual",
+  "top_k": 6,
+  "min_score": 0.24,
+  "decision": "unsupported_scheme",
+  "results": []
+}

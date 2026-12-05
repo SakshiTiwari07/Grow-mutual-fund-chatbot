@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:51:06.938877+00:00",
-  "query": "What is the expense ratio of Axis Large Cap Fund Regular Plan?",
+  "query_hash": "c5b197808e06b43d0c1b7c6ad3bc97b425f27db2bf6f51c3a28271a4dc2b2a57",
   "response_type": "abstention",
   "answer": "I could not find this information in the current approved knowledge base for the selected Axis Mutual Fund schemes. Please ask a factual question covered by the official sources, or check the cited official page.",
   "source_url": "https://investor.sebi.gov.in/ssis/investing-through-mutual-funds-01.html",

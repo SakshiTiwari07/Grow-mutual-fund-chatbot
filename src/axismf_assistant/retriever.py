@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .text_utils import query_hash
 from .config import Settings, load_source_registry
 from .models import RetrievedChunk
 from .vector_store import VectorStore
@@ -76,7 +77,7 @@ class Retriever:
         ts = datetime.now(timezone.utc)
         payload = {
             "timestamp_utc": ts.isoformat(),
-            "query": query,
+            "query_hash": query_hash(query),
             "query_type": query_type,
             "top_k": self.settings.retrieval.top_k,
             "min_score": self.settings.retrieval.min_score,
@@ -95,6 +96,8 @@ class Retriever:
                 for c in chunks
             ],
         }
+        if self.settings.privacy.log_raw_questions:
+            payload["query"] = query
         name = f"retrieval_{ts.strftime('%Y%m%dT%H%M%S%fZ')}.json"
         path = log_dir / name
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

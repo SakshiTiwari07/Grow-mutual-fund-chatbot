@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-05T15:24:04.959338+00:00",
-  "query": "What is the expense ratio of Axis Small Cap Fund Direct Plan?",
+  "query_hash": "f14b4b941ed9a45622ff480df58046bbd693dc2254d8046e5acfe4e9637a46a4",
   "query_type": "factual",
   "top_k": 6,
   "min_score": 0.24,
