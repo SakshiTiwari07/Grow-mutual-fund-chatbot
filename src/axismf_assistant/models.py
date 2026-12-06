@@ -182,7 +182,7 @@ class ResponseMeta(BaseModel):
 
 class AssistantResponse(BaseModel):
     answer: str
-    response_type: Literal["factual", "refusal", "abstention", "error"]
+    response_type: Literal["factual", "greeting", "refusal", "abstention", "error"]
     source_url: str | None = None
     source_title: str | None = None
     citation: Citation | None = None

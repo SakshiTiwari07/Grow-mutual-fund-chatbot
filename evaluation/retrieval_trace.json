@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T19:04:30.121868+00:00",
+  "generated_at_utc": "2026-12-06T04:18:07.812901+00:00",
   "note": "Evaluation-test queries only. Production logs store hashed queries.",
   "traces": [
     {
@@ -14,12 +14,12 @@
         "category"
       ],
       "expected_source_id": "axis-large-cap-page",
-      "top_score": 0.81413,
+      "top_score": 0.814104,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-large-cap-expense-ratio",
-          "score": 0.81413,
+          "score": 0.814104,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "expense_ratio",
@@ -28,7 +28,7 @@
         },
         {
           "chunk_id": "fact-midcap-expense-ratio",
-          "score": 0.781523,
+          "score": 0.781492,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "expense_ratio",
@@ -37,7 +37,7 @@
         },
         {
           "chunk_id": "fact-flexi-cap-expense-ratio",
-          "score": 0.771227,
+          "score": 0.771193,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "expense_ratio",
@@ -46,7 +46,7 @@
         },
         {
           "chunk_id": "axis-large-cap-page-p000-s022-c037",
-          "score": 0.715669,
+          "score": 0.715634,
           "source_id": "axis-large-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -55,7 +55,7 @@
         },
         {
           "chunk_id": "axis-large-cap-page-p000-s022-c038",
-          "score": 0.707968,
+          "score": 0.707986,
           "source_id": "axis-large-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -64,7 +64,7 @@
         },
         {
           "chunk_id": "axis-ter-information-p000-s000-c000",
-          "score": 0.704848,
+          "score": 0.704849,
           "source_id": "axis-ter-information",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -85,12 +85,12 @@
         "category"
       ],
       "expected_source_id": "axis-flexi-cap-page",
-      "top_score": 0.819874,
+      "top_score": 0.819847,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-flexi-cap-minimum-investment",
-          "score": 0.819874,
+          "score": 0.819847,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "minimum_investment",
@@ -99,7 +99,7 @@
         },
         {
           "chunk_id": "fact-large-cap-minimum-investment",
-          "score": 0.780752,
+          "score": 0.780748,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "minimum_investment",
@@ -108,7 +108,7 @@
         },
         {
           "chunk_id": "axis-large-cap-page-p000-s022-c015",
-          "score": 0.778056,
+          "score": 0.778045,
           "source_id": "axis-large-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -117,7 +117,7 @@
         },
         {
           "chunk_id": "axis-large-cap-page-p000-s022-c014",
-          "score": 0.773597,
+          "score": 0.773617,
           "source_id": "axis-large-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -126,7 +126,7 @@
         },
         {
           "chunk_id": "fact-midcap-minimum-investment",
-          "score": 0.763244,
+          "score": 0.763235,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "minimum_investment",
@@ -135,7 +135,7 @@
         },
         {
           "chunk_id": "fact-elss-minimum-investment",
-          "score": 0.725166,
+          "score": 0.725118,
           "source_id": "axis-elss-page",
           "chunk_type": "verified_fact",
           "topic": "minimum_investment",
@@ -155,12 +155,12 @@
         "exit_load"
       ],
       "expected_source_id": "axis-mid-cap-page",
-      "top_score": 0.812902,
+      "top_score": 0.812822,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-midcap-exit-load",
-          "score": 0.812902,
+          "score": 0.812822,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "exit_load",
@@ -169,7 +169,7 @@
         },
         {
           "chunk_id": "fact-large-cap-exit-load",
-          "score": 0.735129,
+          "score": 0.73507,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "exit_load",
@@ -178,7 +178,7 @@
         },
         {
           "chunk_id": "fact-flexi-cap-exit-load",
-          "score": 0.723573,
+          "score": 0.723519,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "exit_load",
@@ -187,7 +187,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-page-p000-s000-c000",
-          "score": 0.693496,
+          "score": 0.693501,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -196,7 +196,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-page-p000-s029-c000",
-          "score": 0.689018,
+          "score": 0.689051,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -205,7 +205,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-kim-p001-s000-c000",
-          "score": 0.670916,
+          "score": 0.6709,
           "source_id": "axis-mid-cap-kim",
           "chunk_type": "official_document",
           "topic": "objective",
@@ -225,12 +225,12 @@
         "lock_in"
       ],
       "expected_source_id": "axis-elss-page",
-      "top_score": 0.873981,
+      "top_score": 0.87395,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-elss-lock-in",
-          "score": 0.873981,
+          "score": 0.87395,
           "source_id": "axis-elss-page",
           "chunk_type": "verified_fact",
           "topic": "lock_in",
@@ -239,7 +239,7 @@
         },
         {
           "chunk_id": "fact-large-cap-lock-in",
-          "score": 0.789792,
+          "score": 0.789821,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "lock_in",
@@ -248,7 +248,7 @@
         },
         {
           "chunk_id": "fact-midcap-lock-in",
-          "score": 0.785499,
+          "score": 0.785559,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "lock_in",
@@ -266,7 +266,7 @@
         },
         {
           "chunk_id": "fact-flexi-cap-lock-in",
-          "score": 0.777056,
+          "score": 0.777081,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "lock_in",
@@ -275,7 +275,7 @@
         },
         {
           "chunk_id": "axis-elss-page-p000-s000-c000",
-          "score": 0.726737,
+          "score": 0.726731,
           "source_id": "axis-elss-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -296,12 +296,12 @@
         "category"
       ],
       "expected_source_id": "axis-flexi-cap-page",
-      "top_score": 0.817857,
+      "top_score": 0.817813,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-flexi-cap-benchmark",
-          "score": 0.817857,
+          "score": 0.817813,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "benchmark",
@@ -310,7 +310,7 @@
         },
         {
           "chunk_id": "axis-flexi-cap-page-p000-s000-c000",
-          "score": 0.781618,
+          "score": 0.781639,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -319,7 +319,7 @@
         },
         {
           "chunk_id": "fact-midcap-benchmark",
-          "score": 0.74657,
+          "score": 0.746558,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "benchmark",
@@ -328,7 +328,7 @@
         },
         {
           "chunk_id": "axis-flexi-cap-leaflet-p004-s003-c000",
-          "score": 0.730801,
+          "score": 0.730822,
           "source_id": "axis-flexi-cap-leaflet",
           "chunk_type": "official_document",
           "topic": "overview",
@@ -337,7 +337,7 @@
         },
         {
           "chunk_id": "fact-large-cap-benchmark",
-          "score": 0.728839,
+          "score": 0.728826,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "benchmark",
@@ -346,7 +346,7 @@
         },
         {
           "chunk_id": "axis-flexi-cap-leaflet-p001-s000-c001",
-          "score": 0.713624,
+          "score": 0.713664,
           "source_id": "axis-flexi-cap-leaflet",
           "chunk_type": "official_document",
           "topic": "overview",
@@ -364,12 +364,12 @@
         "capital_gains"
       ],
       "expected_source_id": "axis-digital-guide",
-      "top_score": 0.597991,
+      "top_score": 0.598021,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-general-capital-gains",
-          "score": 0.597991,
+          "score": 0.598021,
           "source_id": "axis-digital-guide",
           "chunk_type": "verified_fact",
           "topic": "capital_gains",
@@ -378,7 +378,7 @@
         },
         {
           "chunk_id": "fact-general-account-statement",
-          "score": 0.440777,
+          "score": 0.44084,
           "source_id": "axis-account-statement",
           "chunk_type": "verified_fact",
           "topic": "account_statement",
@@ -387,7 +387,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-page-p000-s014-c000",
-          "score": 0.421007,
+          "score": 0.420987,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -396,7 +396,7 @@
         },
         {
           "chunk_id": "axis-large-cap-kim-p010-s009-c003",
-          "score": 0.391721,
+          "score": 0.391693,
           "source_id": "axis-large-cap-kim",
           "chunk_type": "official_document",
           "topic": "objective",
@@ -405,7 +405,7 @@
         },
         {
           "chunk_id": "axis-account-statement-p000-s000-c000",
-          "score": 0.379467,
+          "score": 0.379548,
           "source_id": "axis-account-statement",
           "chunk_type": "official_document",
           "topic": "account_statement",
@@ -414,7 +414,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-kim-p010-s009-c003",
-          "score": 0.378858,
+          "score": 0.378883,
           "source_id": "axis-mid-cap-kim",
           "chunk_type": "official_document",
           "topic": "objective",
@@ -511,12 +511,12 @@
         "category"
       ],
       "expected_source_id": "axis-large-cap-page",
-      "top_score": 0.767599,
+      "top_score": 0.767584,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-large-cap-riskometer",
-          "score": 0.767599,
+          "score": 0.767584,
           "source_id": "axis-large-cap-page",
           "chunk_type": "verified_fact",
           "topic": "riskometer",
@@ -525,7 +525,7 @@
         },
         {
           "chunk_id": "fact-midcap-riskometer",
-          "score": 0.750576,
+          "score": 0.750566,
           "source_id": "axis-mid-cap-page",
           "chunk_type": "verified_fact",
           "topic": "riskometer",
@@ -534,7 +534,7 @@
         },
         {
           "chunk_id": "fact-flexi-cap-riskometer",
-          "score": 0.749885,
+          "score": 0.749892,
           "source_id": "axis-flexi-cap-page",
           "chunk_type": "verified_fact",
           "topic": "riskometer",
@@ -543,7 +543,7 @@
         },
         {
           "chunk_id": "axis-large-cap-page-p000-s000-c000",
-          "score": 0.720518,
+          "score": 0.720519,
           "source_id": "axis-large-cap-page",
           "chunk_type": "official_document",
           "topic": "expense_ratio",
@@ -552,7 +552,7 @@
         },
         {
           "chunk_id": "axis-large-cap-leaflet-p001-s000-c001",
-          "score": 0.709961,
+          "score": 0.709931,
           "source_id": "axis-large-cap-leaflet",
           "chunk_type": "official_document",
           "topic": "overview",
@@ -561,7 +561,7 @@
         },
         {
           "chunk_id": "axis-mid-cap-leaflet-p004-s003-c004",
-          "score": 0.70699,
+          "score": 0.706992,
           "source_id": "axis-mid-cap-leaflet",
           "chunk_type": "official_document",
           "topic": "overview",
@@ -579,12 +579,12 @@
         "account_statement"
       ],
       "expected_source_id": "axis-account-statement",
-      "top_score": 0.855865,
+      "top_score": 0.855862,
       "retrieved_count": 6,
       "candidates": [
         {
           "chunk_id": "fact-general-account-statement",
-          "score": 0.855865,
+          "score": 0.855862,
           "source_id": "axis-account-statement",
           "chunk_type": "verified_fact",
           "topic": "account_statement",
@@ -593,7 +593,7 @@
         },
         {
           "chunk_id": "fact-general-capital-gains",
-          "score": 0.77872,
+          "score": 0.778743,
           "source_id": "axis-digital-guide",
           "chunk_type": "verified_fact",
           "topic": "capital_gains",
@@ -602,7 +602,7 @@
         },
         {
           "chunk_id": "axis-account-statement-p000-s001-c000",
-          "score": 0.772002,
+          "score": 0.771972,
           "source_id": "axis-account-statement",
           "chunk_type": "official_document",
           "topic": "account_statement",
@@ -611,7 +611,7 @@
         },
         {
           "chunk_id": "axis-account-statement-p000-s000-c000",
-          "score": 0.760282,
+          "score": 0.760305,
           "source_id": "axis-account-statement",
           "chunk_type": "official_document",
           "topic": "account_statement",
@@ -620,7 +620,7 @@
         },
         {
           "chunk_id": "axis-digital-guide-p004-s003-c000",
-          "score": 0.742744,
+          "score": 0.742694,
           "source_id": "axis-digital-guide",
           "chunk_type": "official_document",
           "topic": "capital_gains",
@@ -629,7 +629,7 @@
         },
         {
           "chunk_id": "axis-account-statement-p000-s001-c001",
-          "score": 0.730717,
+          "score": 0.730698,
           "source_id": "axis-account-statement",
           "chunk_type": "official_document",
           "topic": "account_statement",

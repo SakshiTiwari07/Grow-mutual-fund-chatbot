@@ -19,7 +19,9 @@ const DISCLAIMER = "Facts-only. No investment advice.";
 const SUGGESTED_QUESTIONS = [
   "What is the expense ratio of Axis Large Cap Fund Direct Plan?",
   "What is the lock-in period for Axis ELSS Tax Saver Fund?",
-  "What is the exit load for Axis Mid Cap Fund?",
+  "What is the minimum SIP amount for Axis Flexi Cap Fund?",
+  "What is the riskometer and benchmark of Axis Mid Cap Fund?",
+  "How can I download my capital-gains statement?",
 ];
 
 const SCHEMES = [
@@ -29,7 +31,7 @@ const SCHEMES = [
   "Axis Mid Cap Fund",
 ];
 
-type ResponseType = "factual" | "refusal" | "abstention" | "error";
+type ResponseType = "factual" | "greeting" | "refusal" | "abstention" | "error";
 
 type Citation = {
   source_id: string;
@@ -73,6 +75,10 @@ type ChatMessage = {
 const BADGES: Record<ResponseType, { label: string; className: string }> = {
   factual: {
     label: "Factual",
+    className: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  },
+  greeting: {
+    label: "Welcome",
     className: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   },
   refusal: {
@@ -223,7 +229,7 @@ function AnswerCard({ response }: { response: AssistantResponse }) {
         </a>
       )}
 
-      {response.last_updated_from_sources && (
+      {response.last_updated_from_sources && response.response_type !== "greeting" && (
         <p className="mt-3 text-[11px] text-slate-500">
           Last updated from sources:{" "}
           <span className="font-medium text-slate-700">
@@ -413,14 +419,14 @@ export default function Home() {
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     Try a question
                   </p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
                     {SUGGESTED_QUESTIONS.map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => void ask(question)}
                         disabled={loading}
-                        className="group flex h-full items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left text-[12px] leading-5 text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/60 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="group flex h-full items-start justify-between gap-2 rounded-xl sm:last:col-span-2 border border-slate-200 bg-white px-3 py-2.5 text-left text-[12px] leading-5 text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/60 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <span>{question}</span>
                         <span className="mt-0.5 text-emerald-600">

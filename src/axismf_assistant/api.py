@@ -22,8 +22,10 @@ from .retriever import IndexNotReadyError
 
 SAMPLE_QUESTIONS = [
     "What is the expense ratio of Axis Large Cap Fund Direct Plan?",
-    "What is the exit load for Axis Mid Cap Fund?",
-    "How do I download my Axis Mutual Fund account statement?",
+    "What is the lock-in period for Axis ELSS Tax Saver Fund?",
+    "What is the minimum SIP amount for Axis Flexi Cap Fund?",
+    "What is the riskometer and benchmark of Axis Mid Cap Fund?",
+    "How can I download my capital-gains statement?",
 ]
 
 

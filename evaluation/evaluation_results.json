@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-05T19:04:30.121868+00:00",
+    "generated_at_utc": "2026-12-06T04:18:07.812901+00:00",
     "total_questions": 15,
     "passed": 15,
     "failed": 0,
@@ -196,7 +196,7 @@
           "axis-large-cap-page-p000-s022-c037",
           "axis-large-cap-page-p000-s022-c038"
         ],
-        "top_score": 0.8141298294067383
+        "top_score": 0.814104437828064
       },
       "checks": {
         "non_empty_answer": true,
@@ -245,7 +245,7 @@
         "supporting_chunk_ids": [
           "fact-flexi-cap-minimum-investment"
         ],
-        "top_score": 0.8198741674423218
+        "top_score": 0.8198467493057251
       },
       "checks": {
         "non_empty_answer": true,
@@ -296,7 +296,7 @@
           "axis-mid-cap-page-p000-s000-c000",
           "axis-mid-cap-page-p000-s029-c000"
         ],
-        "top_score": 0.8129019737243652
+        "top_score": 0.8128215670585632
       },
       "checks": {
         "non_empty_answer": true,
@@ -347,7 +347,7 @@
           "axis-elss-page-p000-s022-c004",
           "axis-elss-page-p000-s000-c000"
         ],
-        "top_score": 0.8739808201789856
+        "top_score": 0.8739503622055054
       },
       "checks": {
         "non_empty_answer": true,
@@ -398,7 +398,7 @@
           "axis-flexi-cap-page-p000-s000-c000",
           "axis-flexi-cap-leaflet-p004-s003-c000"
         ],
-        "top_score": 0.8178572058677673
+        "top_score": 0.8178127408027649
       },
       "checks": {
         "non_empty_answer": true,
@@ -434,7 +434,7 @@
       },
       "actual": {
         "response_type": "factual",
-        "answer": "You can download your capital gains statement through the AxisMF app under the Statement Downloads section. Alternatively, you can request the statement by email as listed in the Axis Mutual Fund Digital Services Guide.",
+        "answer": "You can download your capital gains statement through the AxisMF app under the Statement Downloads section. Alternatively, you may request the statement via email.",
         "source_id": "axis-digital-guide",
         "source_url": "https://www.axismf.com/1/5/2104/AxisMFDigitalGuide2023.pdf",
         "source_title": "Axis Mutual Fund Digital Services Guide",
@@ -449,7 +449,7 @@
           "fact-general-account-statement",
           "axis-mid-cap-page-p000-s014-c000"
         ],
-        "top_score": 0.5979913473129272
+        "top_score": 0.5980208516120911
       },
       "checks": {
         "non_empty_answer": true,
@@ -818,7 +818,7 @@
           "axis-large-cap-page-p000-s000-c000",
           "axis-large-cap-leaflet-p001-s000-c001"
         ],
-        "top_score": 0.7675991654396057
+        "top_score": 0.767583966255188
       },
       "checks": {
         "non_empty_answer": true,
@@ -869,7 +869,7 @@
           "fact-general-capital-gains",
           "axis-account-statement-p000-s001-c000"
         ],
-        "top_score": 0.8558648824691772
+        "top_score": 0.8558623790740967
       },
       "checks": {
         "non_empty_answer": true,

@@ -47,9 +47,22 @@ OUT_OF_SCOPE_PATTERNS = [
 ]
 
 
+# A message that is only a greeting (optionally with "there"/"team"/"bot" and punctuation).
+GREETING_PATTERN = re.compile(
+    r"^(hi+|hello+|hey+|hii+|hai|helo|namaste|namaskar|hola|yo|greetings|"
+    r"good\s+(morning|afternoon|evening|day))"
+    r"(\s+(there|team|all|everyone|bot|assistant|axis))?[^\w]*$",
+    re.IGNORECASE,
+)
+
+
+def is_greeting(text: str) -> bool:
+    return bool(GREETING_PATTERN.match((text or "").strip()))
+
+
 @dataclass
 class QueryClassification:
-    kind: str  # factual | advice | pii | out_of_scope
+    kind: str  # greeting | factual | advice | pii | out_of_scope
     reason: str = ""
     schemes: list[str] = None
 
@@ -108,6 +121,9 @@ def classify_query(text: str) -> QueryClassification:
     text = (text or "").strip()
     if not text:
         return QueryClassification(kind="out_of_scope", reason="empty_query")
+
+    if is_greeting(text):
+        return QueryClassification(kind="greeting", reason="greeting")
 
     if detect_pii(text):
         return QueryClassification(kind="pii", reason="pii_detected")

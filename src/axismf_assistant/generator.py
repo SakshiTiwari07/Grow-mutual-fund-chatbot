@@ -242,6 +242,23 @@ class Assistant:
         self._log_answer(log_payload)
         return resp
 
+    def _greeting(self, query: str) -> AssistantResponse:
+        answer = (
+            "Hi, welcome to Axis Mutual Fund! We are here to answer your questions based only on facts. "
+            f"{self.settings.project.disclaimer}"
+        )
+        return self._response(
+            answer=answer,
+            response_type="greeting",
+            source_url=None,
+            source_title=None,
+            citation=None,
+            supporting_chunk_ids=[],
+            generation_mode="guardrail",
+            query=query,
+            topic="greeting",
+        )
+
     def _refusal(self, query: str, reason: str) -> AssistantResponse:
         answer = (
             "I can only provide factual information about the selected Axis Mutual Fund schemes and cannot give investment advice or recommendations. "
@@ -404,6 +421,9 @@ class Assistant:
     def answer(self, question: str) -> AssistantResponse:
         query = (question or "").strip()
         classification = classify_query(query)
+
+        if classification.kind == "greeting":
+            return self._greeting(query)
 
         if classification.kind == "pii":
             self.retriever.log_retrieval(query, "pii", [], "refused_pii")
